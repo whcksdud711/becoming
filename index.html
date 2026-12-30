@@ -162,9 +162,6 @@ header {
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
-.review-empty {
-  color:var(--muted);
-}
 .bottom-bar {
   position:fixed;
   bottom:0;
@@ -228,9 +225,6 @@ header {
   font-weight:700;
   white-space:nowrap;
 }
-.record-btn:disabled {
-  opacity:.4;
-}
 .review-editor {
   background:white;
   border:1px solid var(--line);
@@ -293,9 +287,6 @@ header {
   padding:13px;
   font-size:14px;
   font-weight:750;
-}
-.sleep-locked {
-  opacity:.45;
 }
 .bottom-note {
   text-align:center;
@@ -427,8 +418,6 @@ data.actionCatalog ||= [];
 
 let currentDate = new Date();
 currentDate.setHours(12,0,0,0);
-
-let reviewEditorOpen = false;
 
 function saveData() {
   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
@@ -668,40 +657,58 @@ function renderBottom() {
   const reviewEditor=document.getElementById("reviewEditor");
   const sleepButton=document.getElementById("sleepButton");
 
-  const isToday=keyOf(currentDate)===todayKey();
+  const selectedKey=keyOf(currentDate);
   const today=data.days[todayKey()];
   const active=getActiveSession();
 
   button.className="main-btn";
-  button.disabled=!isToday;
+  button.disabled=false;
   controls.style.display="none";
   reviewEditor.style.display="none";
-  reviewEditorOpen=false;
   sleepButton.style.display="none";
 
-  if (!isToday) {
+  // 진행 중인 하루가 있으면 기상한 날짜에서 계속 기록
+  if (active) {
+    const isSessionDate=selectedKey===active.key;
+
+    if (isSessionDate) {
+      button.style.display="none";
+      controls.style.display="block";
+
+      const completed=active.day.reviewCompleted===true;
+
+      reviewButton.style.display="block";
+      reviewButton.textContent=completed
+        ? "하루 돌아보기 수정"
+        : "하루 돌아보기";
+
+      if (completed) {
+        sleepButton.style.display="block";
+        note.textContent="오늘 하루를 돌아봤어요. 이제 편안하게 마무리해 보세요.";
+      } else {
+        note.textContent="취침하기 전에 하루 돌아보기를 완료해 주세요.";
+      }
+      return;
+    }
+
     button.style.display="block";
-    button.textContent="과거 날짜 기록";
-    note.textContent="지난 날짜의 기록을 확인하고 있어요.";
+    button.textContent="진행 중인 하루로 이동";
+    note.textContent="진행 중인 하루는 기상한 날짜에서 계속 기록할 수 있어요.";
+    button.onclick=()=>{
+      currentDate=new Date(active.day.wakeAt);
+      currentDate.setHours(12,0,0,0);
+      render();
+    };
     return;
   }
 
-  if (active) {
-    button.style.display="none";
-    controls.style.display="block";
+  button.onclick=mainAction;
 
-    const completed=active.day.reviewCompleted===true;
-
-    reviewButton.textContent=completed
-      ? "하루 돌아보기 수정"
-      : "하루 돌아보기";
-
-    if (completed) {
-      sleepButton.style.display="block";
-      note.textContent="오늘 하루를 돌아봤어요. 이제 편안하게 마무리해 보세요.";
-    } else {
-      note.textContent="취침하기 전에 하루 돌아보기를 완료해 주세요.";
-    }
+  if (selectedKey!==todayKey()) {
+    button.style.display="block";
+    button.textContent="과거 날짜 기록";
+    button.disabled=true;
+    note.textContent="지난 날짜의 기록을 확인하고 있어요.";
     return;
   }
 
@@ -783,7 +790,6 @@ function openReview() {
 
   textarea.value=active.day.reviewText || "";
   editor.style.display="block";
-  reviewEditorOpen=true;
 
   document.getElementById("reviewButton").style.display="none";
   textarea.focus();
@@ -792,7 +798,6 @@ function openReview() {
 function closeReview() {
   document.getElementById("reviewEditor").style.display="none";
   document.getElementById("reviewButton").style.display="block";
-  reviewEditorOpen=false;
 }
 
 function saveReview() {
@@ -849,6 +854,13 @@ function goToSleep() {
 function resetToday() {
   const key=todayKey();
   const day=data.days[key];
+  const active=getActiveSession();
+
+  // 자정이 지나도 현재 진행 중인 세션을 실수로 초기화하지 않도록 보호
+  if (active && active.key!==key) {
+    alert("현재 진행 중인 하루는 기상한 날짜에서 관리할 수 있어요.");
+    return;
+  }
 
   if (!day || (!day.wakeAt && !day.activities.length && !day.sleepAt)) {
     alert("초기화할 오늘의 행동 기록이 없어요.");
@@ -868,8 +880,16 @@ function resetToday() {
 }
 
 function goToday() {
-  currentDate=new Date();
-  currentDate.setHours(12,0,0,0);
+  const active=getActiveSession();
+
+  if (active && keyOf(currentDate)!==active.key) {
+    currentDate=new Date(active.day.wakeAt);
+    currentDate.setHours(12,0,0,0);
+  } else {
+    currentDate=new Date();
+    currentDate.setHours(12,0,0,0);
+  }
+
   render();
 }
 
@@ -917,7 +937,7 @@ function restore() {
   }
 }
 
-// 좌우 스와이프: 과거 날짜와 오늘까지만 이동 가능
+// 좌우 스와이프
 let startX=0;
 let startY=0;
 

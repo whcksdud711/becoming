@@ -30,7 +30,7 @@ button { cursor:pointer; }
   max-width:560px;
   min-height:100vh;
   margin:auto;
-  padding:22px 20px 145px;
+  padding:22px 20px 175px;
 }
 header {
   display:flex;
@@ -71,8 +71,6 @@ header {
   font-weight:750;
   margin:22px 0 12px;
 }
-
-/* 행동 기록 카드 */
 .timeline-card {
   background:var(--card);
   border:1px solid var(--line);
@@ -82,10 +80,7 @@ header {
 .timeline {
   display:flex;
   flex-direction:column;
-  gap:0;
 }
-
-/* 행동 기록 한 줄: 세로 여백 최소화 */
 .timeline-item {
   display:grid;
   grid-template-columns:88px 58px minmax(0,1fr) 20px;
@@ -96,9 +91,7 @@ header {
   min-height:0;
   border-bottom:1px solid #f0f0eb;
 }
-.timeline-item:last-child {
-  border-bottom:0;
-}
+.timeline-item:last-child { border-bottom:0; }
 .timeline-time {
   font-size:12px;
   font-weight:600;
@@ -124,7 +117,6 @@ header {
 .delete-record {
   width:20px;
   height:20px;
-  min-height:0;
   border:0;
   border-radius:5px;
   background:transparent;
@@ -179,7 +171,7 @@ header {
   border-radius:15px;
   background:var(--green);
   color:white;
-  padding:17px;
+  padding:15px;
   font-size:15px;
   font-weight:750;
   box-shadow:0 5px 18px #315b4920;
@@ -193,6 +185,38 @@ header {
 .main-btn:disabled {
   opacity:.45;
   cursor:default;
+}
+.input-area {
+  display:flex;
+  gap:7px;
+  align-items:center;
+}
+.action-input {
+  flex:1;
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:white;
+  color:var(--text);
+  padding:13px 12px;
+  font-size:14px;
+  outline:none;
+}
+.action-input:focus {
+  border-color:var(--green);
+}
+.record-btn {
+  border:0;
+  border-radius:12px;
+  background:var(--green);
+  color:white;
+  padding:13px 17px;
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.record-btn:disabled {
+  opacity:.4;
 }
 .bottom-note {
   text-align:center;
@@ -218,120 +242,6 @@ header {
   color:var(--danger);
   border-color:#e7d5d1;
 }
-.overlay {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#171b1880;
-  z-index:20;
-  align-items:flex-end;
-  justify-content:center;
-}
-.overlay.show { display:flex; }
-.modal {
-  width:100%;
-  max-width:560px;
-  max-height:85vh;
-  overflow:auto;
-  background:var(--bg);
-  border-radius:22px 22px 0 0;
-  padding:23px 20px 32px;
-}
-.modal-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:10px;
-}
-.modal-title { font-size:18px; font-weight:750; }
-.close-btn {
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  font-size:24px;
-}
-.modal-description {
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:14px;
-}
-.action-list {
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-}
-.action-row {
-  display:flex;
-  align-items:center;
-  gap:4px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:2px 5px;
-}
-.action-choice {
-  flex:1;
-  min-width:0;
-  border:0;
-  background:transparent;
-  color:var(--text);
-  border-radius:8px;
-  padding:9px 7px;
-  text-align:left;
-  font-size:13px;
-  line-height:1.3;
-}
-.action-choice:active {
-  background:var(--green-light);
-}
-.delete-action {
-  width:28px;
-  height:30px;
-  flex-shrink:0;
-  border:0;
-  border-radius:8px;
-  background:transparent;
-  color:#a2a69f;
-  font-size:17px;
-  padding:0;
-}
-.add-action {
-  border:1px dashed #b9c2b9;
-  background:transparent;
-  color:var(--green);
-  border-radius:13px;
-  padding:12px 10px;
-  width:100%;
-  margin-top:10px;
-  font-size:13px;
-}
-.field-label {
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-  margin:17px 0 8px;
-}
-.field {
-  width:100%;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:13px;
-  background:white;
-  color:var(--text);
-  outline:none;
-  font-size:14px;
-}
-.primary-btn {
-  width:100%;
-  border:0;
-  border-radius:12px;
-  padding:14px;
-  margin-top:18px;
-  background:var(--green);
-  color:white;
-  font-size:14px;
-  font-weight:700;
-}
 @media(max-width:380px) {
   .timeline-item {
     grid-template-columns:78px 48px minmax(0,1fr) 20px;
@@ -339,10 +249,8 @@ header {
   }
   .timeline-time,.timeline-name { font-size:12px; }
   .timeline-duration { font-size:9px; }
-}
-@media(min-width:600px) {
-  .overlay { align-items:center; padding:20px; }
-  .modal { border-radius:22px; }
+  .action-input { font-size:13px; }
+  .record-btn { padding:13px 12px; }
 }
 </style>
 </head>
@@ -377,37 +285,26 @@ header {
 <div class="bottom-bar">
   <div class="bottom-inner">
     <button class="main-btn" id="mainButton" onclick="mainAction()">기상</button>
-    <button class="main-btn secondary" id="sleepButton"
-      style="display:none;margin-top:8px" onclick="goToSleep()">취침</button>
+
+    <div id="activeControls" style="display:none">
+      <form class="input-area" onsubmit="submitAction(event)">
+        <input
+          class="action-input"
+          id="actionInput"
+          type="text"
+          placeholder="지금 하고 있는 행동을 입력하세요"
+          autocomplete="off"
+        >
+        <button class="record-btn" type="submit">기록</button>
+      </form>
+
+      <button class="main-btn secondary" id="sleepButton"
+        style="margin-top:8px" onclick="goToSleep()">취침</button>
+    </div>
+
     <div class="bottom-note" id="bottomNote">
       기상 버튼을 눌러 오늘의 기록을 시작하세요.
     </div>
-  </div>
-</div>
-
-<div class="overlay" id="actionOverlay" onclick="outsideClose(event,'actionOverlay')">
-  <div class="modal">
-    <div class="modal-head">
-      <div class="modal-title">지금 무엇을 할까요?</div>
-      <button class="close-btn" onclick="closeModal('actionOverlay')">×</button>
-    </div>
-    <div class="modal-description">
-      행동을 선택하면 이전 행동이 자동으로 종료돼요.
-    </div>
-    <div class="action-list" id="actionList"></div>
-    <button class="add-action" onclick="openCustomAction()">＋ 새로운 행동 추가</button>
-  </div>
-</div>
-
-<div class="overlay" id="customOverlay" onclick="outsideClose(event,'customOverlay')">
-  <div class="modal">
-    <div class="modal-head">
-      <div class="modal-title">새로운 행동</div>
-      <button class="close-btn" onclick="closeModal('customOverlay')">×</button>
-    </div>
-    <label class="field-label" for="customActionName">행동 이름</label>
-    <input class="field" id="customActionName" placeholder="예: 강아지 산책">
-    <button class="primary-btn" onclick="saveCustomAction()">추가하고 시작하기</button>
   </div>
 </div>
 
@@ -426,11 +323,7 @@ data.memos ||= [];
 data.reviews ||= {};
 data.goals ||= [];
 data.days ||= {};
-data.actionCatalog ||= [
-  "세안","아침식사","물 마시기","휴대폰 확인",
-  "인터넷 커뮤니티","독서","공부","운동",
-  "산책","샤워","청소","휴식","점심식사","저녁식사"
-];
+data.actionCatalog ||= [];
 
 let currentDate = new Date();
 currentDate.setHours(12,0,0,0);
@@ -615,7 +508,6 @@ function deleteActivityRecord(index) {
   }
 
   activities.splice(index,1);
-
   saveData();
   render();
 }
@@ -653,7 +545,7 @@ function renderSleepInfo(key) {
 
 function renderBottom() {
   const button=document.getElementById("mainButton");
-  const sleepButton=document.getElementById("sleepButton");
+  const controls=document.getElementById("activeControls");
   const note=document.getElementById("bottomNote");
 
   const isToday=keyOf(currentDate)===todayKey();
@@ -662,7 +554,7 @@ function renderBottom() {
 
   button.className="main-btn";
   button.disabled=!isToday;
-  sleepButton.style.display="none";
+  controls.style.display="none";
 
   if (!isToday) {
     button.textContent="과거 날짜 기록";
@@ -671,13 +563,13 @@ function renderBottom() {
   }
 
   if (active) {
-    button.textContent="다른 행동 선택";
-    button.className="main-btn secondary";
-    button.disabled=false;
-    sleepButton.style.display="block";
-    note.textContent="기상한 날짜의 기록을 계속 저장하고 있어요.";
+    button.style.display="none";
+    controls.style.display="block";
+    note.textContent="행동을 입력하고 기록 버튼을 눌러주세요.";
     return;
   }
+
+  button.style.display="block";
 
   if (today && today.wakeAt && today.sleepAt) {
     button.textContent="오늘의 기록 완료";
@@ -694,66 +586,35 @@ function mainAction() {
   if (keyOf(currentDate)!==todayKey()) return;
 
   const active=getActiveSession();
-
-  if (active) {
-    openActionPicker();
-    return;
-  }
+  if (active) return;
 
   const day=getDay(todayKey());
-
   if (day.wakeAt && day.sleepAt) return;
 
   day.wakeAt=Date.now();
   saveData();
   render();
-  openActionPicker();
+
+  setTimeout(()=>{
+    document.getElementById("actionInput").focus();
+  },100);
 }
 
-function openActionPicker() {
-  const list=document.getElementById("actionList");
-  list.innerHTML="";
+function submitAction(event) {
+  if (event) event.preventDefault();
 
-  data.actionCatalog.forEach((name,index)=>{
-    const row=document.createElement("div");
-    row.className="action-row";
+  const input=document.getElementById("actionInput");
+  const name=input.value.trim();
 
-    const choose=document.createElement("button");
-    choose.className="action-choice";
-    choose.type="button";
-    choose.textContent=name;
-    choose.onclick=()=>chooseAction(name);
+  if (!name) {
+    input.focus();
+    return;
+  }
 
-    const remove=document.createElement("button");
-    remove.className="delete-action";
-    remove.type="button";
-    remove.textContent="×";
-    remove.title="행동 목록에서 삭제";
-    remove.onclick=()=>deleteAction(index);
-
-    row.append(choose,remove);
-    list.append(row);
-  });
-
-  openModal("actionOverlay");
-}
-
-function deleteAction(index) {
-  const name=data.actionCatalog[index];
-
-  if (!confirm(`'${name}' 행동을 선택 목록에서 삭제할까요?\n이미 기록된 행동 기록은 그대로 유지돼요.`)) return;
-
-  data.actionCatalog.splice(index,1);
-  saveData();
-  openActionPicker();
-}
-
-function chooseAction(name) {
   const active=getActiveSession();
 
   if (!active) {
     alert("진행 중인 하루 기록이 없어요. 먼저 기상 버튼을 눌러주세요.");
-    closeModal("actionOverlay");
     render();
     return;
   }
@@ -765,37 +626,16 @@ function chooseAction(name) {
   if (currentActivity) currentActivity.end=now;
 
   day.activities.push({
-    name,
+    name:name,
     start:now,
     end:null
   });
 
   saveData();
-  closeModal("actionOverlay");
+  input.value="";
   render();
-}
 
-function openCustomAction() {
-  document.getElementById("customActionName").value="";
-  closeModal("actionOverlay");
-  openModal("customOverlay");
-}
-
-function saveCustomAction() {
-  const name=document.getElementById("customActionName").value.trim();
-
-  if (!name) {
-    alert("행동 이름을 입력해주세요.");
-    return;
-  }
-
-  if (!data.actionCatalog.includes(name)) {
-    data.actionCatalog.push(name);
-  }
-
-  saveData();
-  chooseAction(name);
-  closeModal("customOverlay");
+  document.getElementById("actionInput").focus();
 }
 
 function goToSleep() {
@@ -828,7 +668,7 @@ function resetToday() {
     return;
   }
 
-  if (!confirm("오늘의 기상·행동·취침 기록을 모두 초기화할까요?\n행동 목록은 그대로 유지돼요.")) return;
+  if (!confirm("오늘의 기상·행동·취침 기록을 모두 초기화할까요?")) return;
 
   delete data.days[key];
   saveData();
@@ -838,18 +678,6 @@ function resetToday() {
 
   render();
   alert("오늘의 행동 기록을 초기화했어요.");
-}
-
-function openModal(id) {
-  document.getElementById(id).classList.add("show");
-}
-
-function closeModal(id) {
-  document.getElementById(id).classList.remove("show");
-}
-
-function outsideClose(event,id) {
-  if (event.target.id===id) closeModal(id);
 }
 
 function goToday() {
@@ -892,11 +720,7 @@ function restore() {
     data.reviews ||= {};
     data.goals ||= [];
     data.days ||= {};
-    data.actionCatalog ||= [
-      "세안","아침식사","물 마시기","휴대폰 확인",
-      "인터넷 커뮤니티","독서","공부","운동",
-      "산책","샤워","청소","휴식","점심식사","저녁식사"
-    ];
+    data.actionCatalog ||= [];
 
     saveData();
     render();

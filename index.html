@@ -8,394 +8,159 @@
 <title>BECOMING</title>
 <style>
 :root {
-  --bg:#f5f4ef;
-  --card:#fff;
-  --green:#315b49;
-  --green-light:#e8eee9;
-  --text:#252923;
-  --muted:#858980;
-  --line:#e9e9e2;
-  --danger:#b45d52;
+  --bg:#f5f4ef; --card:#fff; --green:#315b49;
+  --green-light:#e8eee9; --text:#252923; --muted:#858980;
+  --line:#e9e9e2; --danger:#b45d52;
 }
 * { box-sizing:border-box; }
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
+  margin:0; background:var(--bg); color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
 }
 button,input,textarea { font:inherit; }
 button { cursor:pointer; }
-#app {
-  max-width:560px;
-  min-height:100vh;
-  margin:auto;
-  padding:22px 20px 220px;
-}
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.brand {
-  font-size:17px;
-  font-weight:800;
-  letter-spacing:2px;
-  color:var(--green);
-}
-.header-actions {
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
+#app { max-width:560px; min-height:100vh; margin:auto; padding:22px 20px 220px; }
+header { display:flex; justify-content:space-between; align-items:center; }
+.brand { font-size:17px; font-weight:800; letter-spacing:2px; color:var(--green); }
+.header-actions { display:flex; align-items:center; gap:7px; }
 .settings-btn {
-  width:35px;
-  height:35px;
-  border:1px solid var(--line);
-  background:transparent;
-  color:var(--green);
-  border-radius:50%;
-  font-size:19px;
+  width:35px; height:35px; border:1px solid var(--line);
+  background:transparent; color:var(--green); border-radius:50%; font-size:19px;
 }
 .settings-panel {
-  display:none;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:15px;
-  margin-top:14px;
+  display:none; background:var(--card); border:1px solid var(--line);
+  border-radius:12px; padding:15px; margin-top:14px;
 }
-.settings-heading {
-  font-size:14px;
-  font-weight:750;
-  margin-bottom:12px;
-}
-.settings-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
+.settings-heading { font-size:14px; font-weight:750; margin-bottom:12px; }
+.settings-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .settings-actions button {
-  flex:1 1 40%;
-  border:1px solid var(--line);
-  background:#fafaf7;
-  border-radius:9px;
-  padding:11px 8px;
-  color:var(--green);
-  font-size:13px;
+  flex:1 1 40%; border:1px solid var(--line); background:#fafaf7;
+  border-radius:9px; padding:11px 8px; color:var(--green); font-size:13px;
 }
-.settings-actions button.danger {
-  color:var(--danger);
-  border-color:#e7d5d1;
-}
-.date-area {
-  text-align:center;
-  padding:30px 0 24px;
-  touch-action:pan-y;
-}
+.settings-actions button.danger { color:var(--danger); border-color:#e7d5d1; }
+.date-area { text-align:center; padding:30px 0 24px; touch-action:pan-y; }
 .date-picker-button {
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  border:0;
-  background:transparent;
-  color:var(--text);
-  padding:3px 8px;
-  border-radius:8px;
+  display:inline-flex; align-items:center; gap:7px; border:0;
+  background:transparent; color:var(--text); padding:3px 8px; border-radius:8px;
 }
-.date-picker-button:active {
-  background:var(--green-light);
-}
-.date {
-  font-size:27px;
-  font-weight:700;
-  letter-spacing:1px;
-}
-.calendar-icon {
-  font-size:16px;
-  color:var(--green);
-}
-.weekday {
-  color:var(--muted);
-  font-size:13px;
-  margin-left:3px;
-}
+.date-picker-button:active { background:var(--green-light); }
+.date { font-size:27px; font-weight:700; letter-spacing:1px; }
+.calendar-icon { font-size:16px; color:var(--green); }
+.weekday { color:var(--muted); font-size:13px; margin-left:3px; }
 .clock {
-  color:#252923;
-  font-size:16px;
-  font-weight:600;
-  margin-top:15px;
-  font-variant-numeric:tabular-nums;
-  letter-spacing:.7px;
-  text-align:center;
+  color:#252923; font-size:18px; font-weight:600; margin-top:15px;
+  font-variant-numeric:tabular-nums; letter-spacing:.7px; text-align:center;
 }
 .timeline-card {
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:8px 10px;
+  background:var(--card); border:1px solid var(--line);
+  border-radius:12px; padding:8px 10px;
 }
-.timeline {
-  display:flex;
-  flex-direction:column;
-}
+.timeline { display:flex; flex-direction:column; }
 .timeline-item {
-  display:grid;
-  grid-template-columns:88px 58px minmax(0,1fr);
-  align-items:center;
-  gap:3px;
-  padding:5px 0;
-  margin:0;
-  min-height:0;
-  border-bottom:1px solid #f0f0eb;
-  cursor:pointer;
+  display:grid; grid-template-columns:88px 58px minmax(0,1fr);
+  align-items:center; gap:3px; padding:5px 0; margin:0;
+  min-height:0; border-bottom:1px solid #f0f0eb; cursor:pointer;
 }
 .timeline-item:last-child { border-bottom:0; }
-.timeline-item:active {
-  background:#fafaf7;
-}
+.timeline-item:active { background:#fafaf7; }
 .timeline-time {
-  font-size:12px;
-  font-weight:700;
-  color:var(--text);
-  white-space:nowrap;
-  letter-spacing:-.4px;
-  line-height:1.3;
+  font-size:12px; font-weight:700; color:var(--text);
+  white-space:nowrap; letter-spacing:-.4px; line-height:1.3;
 }
 .timeline-duration {
-  font-size:10px;
-  color:var(--green);
-  white-space:nowrap;
-  letter-spacing:-.5px;
-  line-height:1.3;
+  font-size:10px; color:var(--green); white-space:nowrap;
+  letter-spacing:-.5px; line-height:1.3;
 }
 .timeline-name {
-  font-size:13px;
-  font-weight:400;
-  min-width:0;
-  overflow-wrap:anywhere;
-  line-height:1.4;
+  font-size:13px; font-weight:400; min-width:0;
+  overflow-wrap:anywhere; line-height:1.4;
 }
 .timeline-name-content {
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:8px;
+  display:flex; align-items:flex-start; justify-content:space-between; gap:8px;
 }
 .sleep-comparison {
-  font-size:10px;
-  color:var(--muted);
-  text-align:right;
-  line-height:1.5;
-  white-space:pre-line;
-  flex:1;
-  min-width:0;
+  font-size:10px; color:var(--muted); text-align:right;
+  line-height:1.5; white-space:pre-line; flex:1; min-width:0;
 }
 .empty-timeline {
-  padding:12px 8px;
-  color:var(--muted);
-  font-size:13px;
-  text-align:center;
-  line-height:1.7;
-  white-space:pre-line;
+  padding:12px 8px; color:var(--muted); font-size:13px;
+  text-align:center; line-height:1.7; white-space:pre-line;
 }
 .activity-editor {
-  grid-column:1 / -1;
-  width:100%;
-  min-width:0;
-  background:#f8f8f4;
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:11px;
-  margin:5px 0 7px;
-  cursor:default;
+  grid-column:1 / -1; width:100%; min-width:0; background:#f8f8f4;
+  border:1px solid var(--line); border-radius:9px; padding:11px;
+  margin:5px 0 7px; cursor:default;
 }
-.editor-label {
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-  margin:9px 0 5px;
-}
+.editor-label { display:block; font-size:11px; color:var(--muted); margin:9px 0 5px; }
 .editor-input {
-  display:block;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:white;
-  padding:10px;
-  color:var(--text);
-  font-size:13px;
-  outline:none;
+  display:block; width:100%; max-width:100%; min-width:0;
+  border:1px solid var(--line); border-radius:8px; background:white;
+  padding:10px; color:var(--text); font-size:13px; outline:none;
 }
 .editor-input:focus { border-color:var(--green); }
-.editor-actions {
-  display:flex;
-  gap:7px;
-  margin-top:11px;
-}
+.editor-actions { display:flex; gap:7px; margin-top:11px; }
 .editor-actions button {
-  flex:1;
-  border-radius:8px;
-  padding:10px;
-  font-size:12px;
-  font-weight:700;
+  flex:1; border-radius:8px; padding:10px; font-size:12px; font-weight:700;
 }
-.editor-save {
-  border:0;
-  background:var(--green);
-  color:white;
-}
-.editor-cancel {
-  border:1px solid var(--line);
-  background:white;
-  color:var(--muted);
-}
+.editor-save { border:0; background:var(--green); color:white; }
+.editor-cancel { border:1px solid var(--line); background:white; color:var(--muted); }
+.editor-delete { border:1px solid #e7d5d1; background:white; color:var(--danger); }
 .review-card {
-  background:#e9eee8;
-  border:1px solid #dce5dc;
-  border-radius:12px;
-  padding:16px;
-  font-size:13px;
-  line-height:1.8;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  margin-top:17px;
+  background:#e9eee8; border:1px solid #dce5dc; border-radius:12px;
+  padding:16px; font-size:13px; line-height:1.8; white-space:pre-wrap;
+  overflow-wrap:anywhere; margin-top:17px;
 }
 .bottom-bar {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:10;
+  position:fixed; bottom:0; left:0; right:0; z-index:10;
   padding:15px 20px calc(15px + env(safe-area-inset-bottom));
   background:linear-gradient(transparent,var(--bg) 15%);
 }
-.bottom-inner {
-  max-width:520px;
-  margin:auto;
-}
+.bottom-inner { max-width:520px; margin:auto; }
 .main-btn {
-  width:100%;
-  border:0;
-  border-radius:15px;
-  background:var(--green);
-  color:white;
-  padding:15px;
-  font-size:15px;
-  font-weight:750;
+  width:100%; border:0; border-radius:15px; background:var(--green);
+  color:white; padding:15px; font-size:15px; font-weight:750;
   box-shadow:0 5px 18px #315b4920;
 }
 .main-btn.secondary {
-  background:white;
-  color:var(--green);
-  border:1px solid var(--green);
-  box-shadow:none;
+  background:white; color:var(--green); border:1px solid var(--green); box-shadow:none;
 }
-.main-btn:disabled {
-  opacity:.45;
-  cursor:default;
-}
-.input-area {
-  display:flex;
-  gap:7px;
-  align-items:center;
-}
+.main-btn:disabled { opacity:.45; cursor:default; }
+.input-area { display:flex; gap:7px; align-items:center; }
 .action-input {
-  flex:1;
-  min-width:0;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:white;
-  color:var(--text);
-  padding:13px 12px;
-  font-size:14px;
-  outline:none;
+  flex:1; min-width:0; border:1px solid var(--line); border-radius:12px;
+  background:white; color:var(--text); padding:13px 12px; font-size:14px; outline:none;
 }
 .action-input:focus { border-color:var(--green); }
 .record-btn {
-  border:0;
-  border-radius:12px;
-  background:var(--green);
-  color:white;
-  padding:13px 17px;
-  font-size:13px;
-  font-weight:700;
-  white-space:nowrap;
+  border:0; border-radius:12px; background:var(--green); color:white;
+  padding:13px 17px; font-size:13px; font-weight:700; white-space:nowrap;
 }
 .review-editor {
-  background:#e9eee8;
-  border:1px solid #dce5dc;
-  border-radius:13px;
-  padding:14px;
-  margin-top:10px;
+  background:#e9eee8; border:1px solid #dce5dc;
+  border-radius:13px; padding:14px; margin-top:10px;
 }
-.review-question {
-  font-size:15px;
-  font-weight:750;
-  margin-bottom:11px;
-  color:var(--green);
-}
+.review-question { font-size:15px; font-weight:750; margin-bottom:11px; color:var(--green); }
 .review-textarea {
-  display:block;
-  width:100%;
-  min-height:135px;
-  resize:vertical;
-  border:1px solid #dce5dc;
-  border-radius:10px;
-  background:#f9fbf8;
-  color:var(--text);
-  padding:12px;
-  font-size:14px;
-  line-height:1.7;
-  outline:none;
+  display:block; width:100%; min-height:135px; resize:vertical;
+  border:1px solid #dce5dc; border-radius:10px; background:#f9fbf8;
+  color:var(--text); padding:12px; font-size:14px; line-height:1.7; outline:none;
 }
 .review-textarea:focus { border-color:var(--green); }
-.review-actions {
-  display:flex;
-  gap:8px;
-  margin-top:10px;
-}
+.review-actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
 .review-actions button {
-  flex:1;
-  border-radius:10px;
-  padding:11px;
-  font-size:13px;
-  font-weight:700;
+  flex:1; border-radius:10px; padding:11px; font-size:13px; font-weight:700;
 }
-.review-save {
-  border:0;
-  background:var(--green);
-  color:white;
-}
-.review-cancel {
-  border:1px solid #dce5dc;
-  background:#f9fbf8;
-  color:var(--muted);
-}
+.review-save { border:0; background:var(--green); color:white; }
+.review-cancel { border:1px solid #dce5dc; background:#f9fbf8; color:var(--muted); }
+.review-ai { border:1px solid var(--green); background:white; color:var(--green); }
 .review-btn {
-  width:100%;
-  margin-top:9px;
-  border:1px solid var(--green);
-  border-radius:12px;
-  background:var(--green-light);
-  color:var(--green);
-  padding:13px;
-  font-size:14px;
-  font-weight:750;
+  width:100%; margin-top:9px; border:1px solid var(--green);
+  border-radius:12px; background:var(--green-light); color:var(--green);
+  padding:13px; font-size:14px; font-weight:750;
 }
-.bottom-note {
-  text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  margin-top:8px;
-}
+.bottom-note { text-align:center; color:var(--muted); font-size:10px; margin-top:8px; }
 @media(max-width:380px) {
-  .timeline-item {
-    grid-template-columns:78px 48px minmax(0,1fr);
-    gap:2px;
-  }
+  .timeline-item { grid-template-columns:78px 48px minmax(0,1fr); gap:2px; }
   .timeline-time,.timeline-name { font-size:12px; }
   .timeline-duration { font-size:9px; }
   .action-input { font-size:13px; }
@@ -426,17 +191,12 @@ header {
   <section class="date-area">
     <button class="date-picker-button" type="button" onclick="openCalendar()">
       <span class="date" id="dateText"></span>
-      <span class="calendar-icon">▦</span>
       <span class="weekday" id="weekdayText"></span>
+      <span class="calendar-icon">▦</span>
     </button>
-    <input
-      id="calendarInput"
-      type="date"
-      max=""
-      aria-label="날짜 선택"
+    <input id="calendarInput" type="date" max="" aria-label="날짜 선택"
       style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"
-      onchange="selectCalendarDate(this.value)"
-    >
+      onchange="selectCalendarDate(this.value)">
   </section>
 
   <section>
@@ -457,39 +217,26 @@ header {
 
     <div id="activeControls" style="display:none">
       <form class="input-area" onsubmit="submitAction(event)">
-        <input
-          class="action-input"
-          id="actionInput"
-          type="text"
-          placeholder="무엇을 할까요?"
-          autocomplete="off"
-        >
+        <input class="action-input" id="actionInput" type="text"
+          placeholder="무엇을 할까요?" autocomplete="off">
         <button class="record-btn" type="submit">시작</button>
       </form>
 
-      <button class="review-btn" id="reviewButton"
-        onclick="openReview()">하루 돌아보기</button>
+      <button class="review-btn" id="reviewButton" onclick="openReview()">하루 돌아보기</button>
 
       <div class="review-editor" id="reviewEditor" style="display:none">
         <div class="review-question">오늘 하루는 어땠나요?</div>
-        <textarea
-          class="review-textarea"
-          id="reviewTextarea"
-          placeholder="오늘 있었던 일, 느꼈던 감정, 기억하고 싶은 순간을 자유롭게 적어보세요."
-        ></textarea>
+        <textarea class="review-textarea" id="reviewTextarea"
+          placeholder="오늘 있었던 일, 느꼈던 감정, 기억하고 싶은 순간을 자유롭게 적어보세요."></textarea>
         <div class="review-actions">
-          <button class="review-cancel" type="button" onclick="closeReview()">닫기</button>
+          <button class="review-cancel" type="button" onclick="closeReview()">취소</button>
+          <button class="review-ai" type="button" onclick="copyAIReviewPrompt()">AI 리뷰용 내용 복사</button>
           <button class="review-save" type="button" onclick="finishReviewAndSleep()">취침</button>
         </div>
       </div>
-
-      <button class="main-btn secondary" id="sleepButton"
-        style="margin-top:8px;display:none" onclick="finishReviewAndSleep()">취침</button>
     </div>
 
-    <div class="bottom-note" id="bottomNote">
-      기상 버튼을 눌러 오늘의 기록을 시작하세요.
-    </div>
+    <div class="bottom-note" id="bottomNote">기상 버튼을 눌러 오늘의 기록을 시작하세요.</div>
   </div>
 </div>
 
@@ -499,9 +246,7 @@ const STORAGE_KEY = "becoming_v01_data";
 let data = {};
 try {
   data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-} catch(e) {
-  data = {};
-}
+} catch(e) { data = {}; }
 
 data.tasks ||= {};
 data.memos ||= [];
@@ -512,66 +257,44 @@ data.actionCatalog ||= [];
 
 let currentDate = new Date();
 currentDate.setHours(12,0,0,0);
-
 let editingActivityIndex = null;
 
 function saveData() {
   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 }
-
 function keyOf(date) {
   const y=date.getFullYear();
   const m=String(date.getMonth()+1).padStart(2,"0");
   const d=String(date.getDate()).padStart(2,"0");
   return `${y}-${m}-${d}`;
 }
-
-function todayKey() {
-  return keyOf(new Date());
-}
-
+function todayKey() { return keyOf(new Date()); }
 function getDay(key) {
-  data.days[key] ||= {
-    wakeAt:null,
-    sleepAt:null,
-    activities:[]
-  };
+  data.days[key] ||= {wakeAt:null,sleepAt:null,activities:[]};
   data.days[key].activities ||= [];
   return data.days[key];
 }
-
 function getActiveSession() {
   let result=null;
-
   Object.keys(data.days).forEach(key=>{
     const day=data.days[key];
-
-    if (!day || !day.wakeAt || day.sleepAt) return;
-
-    if (!result || day.wakeAt>result.day.wakeAt) {
-      result={key,day};
-    }
+    if (!day || !day.wakeAt || day.sleepAt || day.dayCompleted) return;
+    if (!result || day.wakeAt>result.day.wakeAt) result={key,day};
   });
-
   return result;
 }
-
 function formatDate(date) {
   const y=String(date.getFullYear()).slice(-2);
   const m=String(date.getMonth()+1).padStart(2,"0");
   const d=String(date.getDate()).padStart(2,"0");
   return `${y}/${m}/${d}`;
 }
-
 function formatTime(timestamp) {
   if (!timestamp) return "--:--";
   return new Date(timestamp).toLocaleTimeString("ko-KR",{
-    hour:"2-digit",
-    minute:"2-digit",
-    hour12:false
+    hour:"2-digit",minute:"2-digit",hour12:false
   });
 }
-
 function durationText(ms) {
   const mins=Math.max(0,Math.floor(ms/60000));
   const hours=Math.floor(mins/60);
@@ -579,58 +302,40 @@ function durationText(ms) {
   if (hours===0) return `${remain}분`;
   return `${hours}시간 ${remain}분`;
 }
-
 function previousDateKey(date) {
   const previous=new Date(date);
   previous.setDate(previous.getDate()-1);
   return keyOf(previous);
 }
-
 function previousSleepDuration(dayKey) {
   const day=data.days[dayKey];
   if (!day || !day.wakeAt) return null;
-
   const beforeKey=previousDateKey(new Date(day.wakeAt));
   const before=data.days[beforeKey];
-
   if (!before || !before.sleepAt) return null;
-
   const ms=day.wakeAt-before.sleepAt;
   if (ms<=0 || ms>24*60*60*1000) return null;
   return ms;
 }
-
 function renderClock() {
   document.getElementById("clockText").textContent=
     new Date().toLocaleTimeString("ko-KR",{
-      hour:"2-digit",
-      minute:"2-digit",
-      second:"2-digit",
-      hour12:false
+      hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false
     });
 }
-
 function render() {
   document.getElementById("dateText").textContent=formatDate(currentDate);
   document.getElementById("weekdayText").textContent=
     ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"][currentDate.getDay()];
-
   document.getElementById("calendarInput").max=todayKey();
-
   renderClock();
   renderTimeline();
   renderReviewDisplay();
   renderBottom();
 }
-
 function renderTimeline() {
   const key=keyOf(currentDate);
-  const day=data.days[key] || {
-    wakeAt:null,
-    sleepAt:null,
-    activities:[]
-  };
-
+  const day=data.days[key] || {wakeAt:null,sleepAt:null,activities:[]};
   const area=document.getElementById("timeline");
   area.innerHTML="";
 
@@ -639,91 +344,72 @@ function renderTimeline() {
     empty.className="empty-timeline";
     empty.textContent="아직 기록이 없어요.\n기상 버튼을 눌러 하루를 시작해 보세요.";
     area.append(empty);
-  } else {
-    // 기상 시각은 화면에 별도 행동 기록으로 표시하지 않음
-    day.activities.forEach((activity,index)=>{
-      const isActive=!activity.end;
-      const endText=isActive?"":formatTime(activity.end);
-      const range=isActive
-        ? `${formatTime(activity.start)}-`
-        : `${formatTime(activity.start)}-${endText}`;
-
-      const duration=isActive
-        ? durationText(Date.now()-activity.start)
-        : durationText(activity.end-activity.start);
-
-      addTimelineItem(
-        area,range,duration,activity.name,index,
-        activity.name==="수면" ? getSleepComparison(key,activity) : null
-      );
-    });
-
-    if (day.sleepAt) {
-      addTimelineItem(area,formatTime(day.sleepAt),"","취침",null);
-    }
+    return;
   }
-}
 
+  day.activities.forEach((activity,index)=>{
+    const isActive=!activity.end;
+    const range=isActive
+      ? `${formatTime(activity.start)}-`
+      : `${formatTime(activity.start)}-${formatTime(activity.end)}`;
+    const duration=isActive
+      ? durationText(Date.now()-activity.start)
+      : durationText(activity.end-activity.start);
+
+    addTimelineItem(area,range,duration,activity.name,index,
+      activity.name==="수면" ? getSleepComparison(key,activity) : null);
+  });
+}
 function getSleepComparison(key,activity) {
   const day=data.days[key];
   if (!day || !day.wakeAt) return null;
-
   const beforeKey=previousDateKey(new Date(day.wakeAt));
   const before=data.days[beforeKey];
-
-  if (!before || !before.wakeAt) {
-    return "이전 수면 기록이 없어요.";
-  }
+  if (!before || !before.wakeAt) return "이전 수면 기록이 없어요.";
 
   const previousMs=previousSleepDuration(beforeKey);
   const currentMs=activity.end-activity.start;
-
   const sleepText=previousMs===null
     ? "이전 수면 기록이 없어요."
     : currentMs===previousMs
       ? "어제와 수면 시간이 같아요."
       : `어제보다 ${durationText(Math.abs(currentMs-previousMs))} ${currentMs>previousMs?"더 많이 잤어요.":"더 적게 잤어요."}`;
 
-  const wakeDifference=day.wakeAt-before.wakeAt;
-  const wakeText=wakeDifference===0
+  const currentWake=new Date(day.wakeAt);
+  const previousWake=new Date(before.wakeAt);
+  const currentMinutes=currentWake.getHours()*60+currentWake.getMinutes();
+  const previousMinutes=previousWake.getHours()*60+previousWake.getMinutes();
+  const diff=currentMinutes-previousMinutes;
+  const wakeText=diff===0
     ? "어제와 같은 시간에 일어났어요."
-    : `어제보다 ${durationText(Math.abs(wakeDifference))} ${wakeDifference<0?"더 일찍 일어났어요.":"더 늦게 일어났어요."}`;
-
+    : `어제보다 ${durationText(Math.abs(diff)*60000)} ${diff<0?"더 일찍 일어났어요.":"더 늦게 일어났어요."}`;
   return `${sleepText}\n${wakeText}`;
 }
-
 function addTimelineItem(area,time,duration,name,activityIndex,comparison=null) {
   const item=document.createElement("div");
   item.className="timeline-item";
-
   const timeEl=document.createElement("div");
   timeEl.className="timeline-time";
   timeEl.textContent=time;
-
   const durationEl=document.createElement("div");
   durationEl.className="timeline-duration";
   durationEl.textContent=duration;
-
   const nameEl=document.createElement("div");
   nameEl.className="timeline-name";
 
   if (comparison) {
     const content=document.createElement("div");
     content.className="timeline-name-content";
-
     const label=document.createElement("span");
     label.textContent=name;
-
     const compare=document.createElement("span");
     compare.className="sleep-comparison";
     compare.textContent=comparison;
-
     content.append(label,compare);
     nameEl.append(content);
   } else {
     nameEl.textContent=name;
   }
-
   item.append(timeEl,durationEl,nameEl);
 
   if (activityIndex!==null) {
@@ -738,71 +424,55 @@ function addTimelineItem(area,time,duration,name,activityIndex,comparison=null) 
       }
     };
   }
-
   area.append(item);
 }
-
 function timestampToLocalInput(timestamp) {
   if (!timestamp) return "";
   const date=new Date(timestamp);
   const pad=n=>String(n).padStart(2,"0");
-
   return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
-
 function localInputToTimestamp(value) {
   if (!value) return null;
   const timestamp=new Date(value).getTime();
   return Number.isNaN(timestamp)?null:timestamp;
 }
-
 function openActivityEditor(index) {
   const key=keyOf(currentDate);
   const day=data.days[key];
-  if (!day || !day.activities[index]) return;
-  if (editingActivityIndex===index) return;
-
+  if (!day || !day.activities[index] || editingActivityIndex===index) return;
   editingActivityIndex=index;
   renderTimeline();
-
   const item=document.querySelectorAll("#timeline .timeline-item")[index];
   if (!item) return;
 
   const editor=document.createElement("div");
   editor.className="activity-editor";
   editor.onclick=e=>e.stopPropagation();
-
   const activity=day.activities[index];
 
-  const nameLabel=document.createElement("label");
-  nameLabel.className="editor-label";
-  nameLabel.textContent="행동 이름";
+  function makeLabel(text) {
+    const label=document.createElement("label");
+    label.className="editor-label";
+    label.textContent=text;
+    return label;
+  }
+  function makeInput(id,value,type="text") {
+    const input=document.createElement("input");
+    input.className="editor-input";
+    input.id=id;
+    input.value=value;
+    input.type=type;
+    return input;
+  }
 
-  const nameInput=document.createElement("input");
-  nameInput.className="editor-input";
-  nameInput.id="editActivityName";
-  nameInput.value=activity.name || "";
+  const nameLabel=makeLabel("행동 이름");
+  const nameInput=makeInput("editActivityName",activity.name||"");
   nameInput.maxLength=100;
-
-  const startLabel=document.createElement("label");
-  startLabel.className="editor-label";
-  startLabel.textContent="시작 시간";
-
-  const startInput=document.createElement("input");
-  startInput.className="editor-input";
-  startInput.type="datetime-local";
-  startInput.id="editActivityStart";
-  startInput.value=timestampToLocalInput(activity.start);
-
-  const endLabel=document.createElement("label");
-  endLabel.className="editor-label";
-  endLabel.textContent="종료 시간";
-
-  const endInput=document.createElement("input");
-  endInput.className="editor-input";
-  endInput.type="datetime-local";
-  endInput.id="editActivityEnd";
-  endInput.value=timestampToLocalInput(activity.end);
+  const startLabel=makeLabel("시작 시간");
+  const startInput=makeInput("editActivityStart",timestampToLocalInput(activity.start),"datetime-local");
+  const endLabel=makeLabel("종료 시간");
+  const endInput=makeInput("editActivityEnd",timestampToLocalInput(activity.end),"datetime-local");
 
   const hint=document.createElement("div");
   hint.style.cssText="font-size:10px;color:var(--muted);margin-top:7px;";
@@ -810,36 +480,25 @@ function openActivityEditor(index) {
 
   const buttons=document.createElement("div");
   buttons.className="editor-actions";
-
   const cancel=document.createElement("button");
-  cancel.type="button";
-  cancel.className="editor-cancel";
-  cancel.textContent="취소";
-  cancel.onclick=()=>{
-    editingActivityIndex=null;
-    renderTimeline();
-  };
+  cancel.type="button"; cancel.className="editor-cancel"; cancel.textContent="취소";
+  cancel.onclick=()=>{editingActivityIndex=null;renderTimeline();};
+
+  const remove=document.createElement("button");
+  remove.type="button"; remove.className="editor-delete"; remove.textContent="삭제";
+  remove.onclick=()=>deleteActivity(index);
 
   const save=document.createElement("button");
-  save.type="button";
-  save.className="editor-save";
-  save.textContent="수정 완료";
+  save.type="button"; save.className="editor-save"; save.textContent="수정";
   save.onclick=saveActivityEdit;
 
-  buttons.append(cancel,save);
-  editor.append(
-    nameLabel,nameInput,
-    startLabel,startInput,
-    endLabel,endInput,
-    hint,buttons
-  );
+  buttons.append(cancel,remove,save);
+  editor.append(nameLabel,nameInput,startLabel,startInput,endLabel,endInput,hint,buttons);
   item.append(editor);
   nameInput.focus();
 }
-
 function saveActivityEdit() {
   if (editingActivityIndex===null) return;
-
   const key=keyOf(currentDate);
   const day=data.days[key];
   const activity=day && day.activities[editingActivityIndex];
@@ -848,41 +507,37 @@ function saveActivityEdit() {
   const name=document.getElementById("editActivityName").value.trim();
   const startValue=document.getElementById("editActivityStart").value;
   const endValue=document.getElementById("editActivityEnd").value;
-
   const start=localInputToTimestamp(startValue);
   const end=endValue?localInputToTimestamp(endValue):null;
 
-  if (!name) {
-    alert("행동 이름을 입력해 주세요.");
-    return;
-  }
-  if (!startValue || start===null) {
-    alert("올바른 시작 시간을 입력해 주세요.");
-    return;
-  }
-  if (endValue && end===null) {
-    alert("올바른 종료 시간을 입력해 주세요.");
-    return;
-  }
-  if (end!==null && end<=start) {
-    alert("종료 시간은 시작 시간보다 늦어야 해요.");
-    return;
-  }
+  if (!name) return alert("행동 이름을 입력해 주세요.");
+  if (!startValue || start===null) return alert("올바른 시작 시간을 입력해 주세요.");
+  if (endValue && end===null) return alert("올바른 종료 시간을 입력해 주세요.");
+  if (end!==null && end<=start) return alert("종료 시간은 시작 시간보다 늦어야 해요.");
 
   activity.name=name;
   activity.start=start;
   activity.end=end;
-
   editingActivityIndex=null;
   saveData();
   render();
 }
+function deleteActivity(index) {
+  const key=keyOf(currentDate);
+  const day=data.days[key];
+  if (!day || !day.activities[index]) return;
+  const name=day.activities[index].name;
+  if (!confirm(`'${name}' 행동 기록을 삭제할까요?`)) return;
 
+  day.activities.splice(index,1);
+  editingActivityIndex=null;
+  saveData();
+  render();
+}
 function renderReviewDisplay() {
   const section=document.getElementById("reviewSection");
   const display=document.getElementById("reviewDisplay");
   const day=data.days[keyOf(currentDate)];
-
   if (day && day.reviewCompleted && day.reviewText) {
     section.style.display="block";
     display.textContent=day.reviewText;
@@ -891,15 +546,12 @@ function renderReviewDisplay() {
     display.textContent="";
   }
 }
-
 function renderBottom() {
   const button=document.getElementById("mainButton");
   const controls=document.getElementById("activeControls");
   const note=document.getElementById("bottomNote");
   const reviewButton=document.getElementById("reviewButton");
   const reviewEditor=document.getElementById("reviewEditor");
-  const sleepButton=document.getElementById("sleepButton");
-
   const selectedKey=keyOf(currentDate);
   const today=data.days[todayKey()];
   const active=getActiveSession();
@@ -908,34 +560,27 @@ function renderBottom() {
   button.disabled=false;
   controls.style.display="none";
   reviewEditor.style.display="none";
-  sleepButton.style.display="none";
   reviewButton.style.display="block";
+  button.style.display="block";
+  button.onclick=mainAction;
 
   if (active) {
-    const isSessionDate=selectedKey===active.key;
-
-    if (isSessionDate) {
+    if (selectedKey===active.key) {
       button.style.display="none";
       controls.style.display="block";
-
       const reviewActivity=active.day.activities.find(
         a=>a.name==="하루 돌아보기" && !a.end
       );
-
       if (reviewActivity) {
-        reviewButton.style.display="none";
-        reviewEditor.style.display="block";
-        document.getElementById("reviewTextarea").value=active.day.reviewText || "";
-        note.textContent="오늘 하루를 돌아보고 취침해 보세요.";
+        reviewButton.style.display="block";
+        reviewButton.textContent="하루 돌아보기 계속하기";
       } else {
         reviewButton.style.display="block";
         reviewButton.textContent="하루 돌아보기";
-        note.textContent="취침하기 전에 하루 돌아보기를 진행해 주세요.";
       }
+      note.textContent="행동을 기록하거나 하루를 돌아볼 수 있어요.";
       return;
     }
-
-    button.style.display="block";
     button.textContent="진행 중인 하루로 이동";
     note.textContent="진행 중인 하루는 기상한 날짜에서 계속 기록할 수 있어요.";
     button.onclick=()=>{
@@ -946,75 +591,46 @@ function renderBottom() {
     return;
   }
 
-  button.onclick=mainAction;
-
   if (selectedKey!==todayKey()) {
-    button.style.display="block";
     button.textContent="과거 날짜 기록";
     button.disabled=true;
     note.textContent="지난 날짜의 기록을 확인하고 있어요.";
     return;
   }
-
-  button.style.display="block";
-
-  if (today && today.wakeAt && today.sleepAt) {
+  if (today && (today.dayCompleted || today.sleepAt)) {
     button.textContent="오늘의 기록 완료";
     button.disabled=true;
     note.textContent="내일 다시 기상 버튼을 눌러주세요.";
     return;
   }
-
   button.textContent="기상";
   note.textContent="기상 버튼을 눌러 오늘의 기록을 시작하세요.";
 }
-
 function mainAction() {
   if (keyOf(currentDate)!==todayKey()) return;
-
-  const active=getActiveSession();
-  if (active) return;
-
+  if (getActiveSession()) return;
   const day=getDay(todayKey());
-  if (day.wakeAt && day.sleepAt) return;
+  if (day.dayCompleted || day.sleepAt) return;
 
   const now=Date.now();
   day.wakeAt=now;
-
-  // 전날 취침 시각부터 현재 기상 시각까지 수면 기록 생성
   const previousKey=previousDateKey(new Date(now));
   const previousDay=data.days[previousKey];
 
   if (previousDay && previousDay.sleepAt && previousDay.sleepAt<now) {
-    day.activities ||= [];
-    day.activities.push({
-      name:"수면",
-      start:previousDay.sleepAt,
-      end:now
-    });
+    day.activities.push({name:"수면",start:previousDay.sleepAt,end:now});
   }
-
   saveData();
   render();
-
-  setTimeout(()=>{
-    document.getElementById("actionInput").focus();
-  },100);
+  setTimeout(()=>document.getElementById("actionInput").focus(),100);
 }
-
 function submitAction(event) {
   if (event) event.preventDefault();
-
   const input=document.getElementById("actionInput");
   const name=input.value.trim();
-
-  if (!name) {
-    input.focus();
-    return;
-  }
+  if (!name) { input.focus(); return; }
 
   const active=getActiveSession();
-
   if (!active) {
     alert("진행 중인 하루 기록이 없어요. 먼저 기상 버튼을 눌러주세요.");
     render();
@@ -1023,161 +639,220 @@ function submitAction(event) {
 
   const day=active.day;
   const now=Date.now();
-
   const currentActivity=day.activities.find(a=>!a.end);
   if (currentActivity) currentActivity.end=now;
-
-  day.activities.push({
-    name:name,
-    start:now,
-    end:null
-  });
+  day.activities.push({name,start:now,end:null});
 
   saveData();
   input.value="";
+  input.blur();
   render();
-  document.getElementById("actionInput").focus();
 }
-
 function openReview() {
   const active=getActiveSession();
   if (!active) return;
-
   const day=active.day;
-  const existing=day.activities.find(
+  let reviewIndex=day.activities.findIndex(
     a=>a.name==="하루 돌아보기" && !a.end
   );
 
-  if (!existing) {
+  if (reviewIndex<0) {
     const now=Date.now();
+    const previousIndex=day.activities.findIndex(a=>!a.end);
+    const previousEnd=previousIndex>=0?day.activities[previousIndex].end:null;
 
-    // 진행 중인 행동을 종료
-    const currentActivity=day.activities.find(a=>!a.end);
-    if (currentActivity) currentActivity.end=now;
+    if (previousIndex>=0) day.activities[previousIndex].end=now;
+    reviewIndex=day.activities.length;
+    day.activities.push({name:"하루 돌아보기",start:now,end:null});
 
-    // 하루 돌아보기 행동 시작
-    day.activities.push({
-      name:"하루 돌아보기",
-      start:now,
-      end:null
-    });
+    // 취소 시 이전 행동을 복구하기 위한 정보
+    day.reviewCancelState={
+      reviewIndex,
+      previousIndex,
+      previousEnd
+    };
   }
 
   document.getElementById("reviewTextarea").value=day.reviewText || "";
   document.getElementById("reviewButton").style.display="none";
   document.getElementById("reviewEditor").style.display="block";
-
   saveData();
   renderTimeline();
   document.getElementById("reviewTextarea").focus();
 }
-
 function closeReview() {
+  const active=getActiveSession();
+  if (!active) return;
+  const day=active.day;
+  const state=day.reviewCancelState;
+
+  if (state) {
+    const reviewActivity=day.activities[state.reviewIndex];
+    if (reviewActivity && reviewActivity.name==="하루 돌아보기") {
+      day.activities.splice(state.reviewIndex,1);
+    }
+    if (state.previousIndex>=0 && day.activities[state.previousIndex]) {
+      day.activities[state.previousIndex].end=state.previousEnd;
+    }
+    delete day.reviewCancelState;
+  }
+
+  // 취소한 작성 내용은 폐기
+  day.reviewText="";
+  day.reviewCompleted=false;
+  delete day.reviewedAt;
+
+  saveData();
+  document.getElementById("reviewTextarea").value="";
   document.getElementById("reviewEditor").style.display="none";
-
-  const button=document.getElementById("reviewButton");
-  button.style.display="block";
-  button.textContent="하루 돌아보기 계속하기";
+  editingActivityIndex=null;
+  render();
 }
-
 function finishReviewAndSleep() {
   const active=getActiveSession();
   if (!active) return;
-
   const textarea=document.getElementById("reviewTextarea");
   const reviewText=textarea.value.trim();
-
   if (!reviewText) {
     alert("오늘 하루를 돌아보며 한 줄이라도 적어주세요.");
     textarea.focus();
     return;
   }
-
   if (!confirm("하루 돌아보기를 마치고 취침할까요?")) return;
 
   const day=active.day;
   const now=Date.now();
-
   day.reviewText=reviewText;
   day.reviewCompleted=true;
   day.reviewedAt=now;
 
-  // 하루 돌아보기 행동 종료
   const reviewActivity=day.activities.find(
     a=>a.name==="하루 돌아보기" && !a.end
   );
+  if (reviewActivity) reviewActivity.end=now;
 
-  if (reviewActivity) {
-    reviewActivity.end=now;
-  }
-
-  day.sleepAt=now;
+  // 취침 시각은 별도 기록하지 않고 하루 완료 상태만 저장
+  day.dayCompleted=true;
+  delete day.reviewCancelState;
 
   saveData();
   render();
 }
+function copyAIReviewPrompt() {
+  const active=getActiveSession();
+  if (!active) return;
+  const day=active.day;
+  const activities=day.activities.map(a=>{
+    const end=a.end?formatTime(a.end):"진행 중";
+    const duration=a.end?durationText(a.end-a.start):durationText(Date.now()-a.start);
+    return `${formatTime(a.start)}-${end} | ${a.name} | ${duration}`;
+  }).join("\n");
 
+  const previousKey=previousDateKey(new Date(day.wakeAt));
+  const previous=data.days[previousKey];
+  const previousActivities=previous && previous.activities
+    ? previous.activities.map(a=>{
+        const end=a.end?formatTime(a.end):"진행 중";
+        const duration=a.end?durationText(a.end-a.start):durationText(Date.now()-a.start);
+        return `${formatTime(a.start)}-${end} | ${a.name} | ${duration}`;
+      }).join("\n")
+    : "어제 기록 없음";
+
+  const prompt=`너는 나의 생활 패턴을 분석하는 객관적이고 따뜻한 코치야.
+
+아래 오늘과 어제의 행동 기록을 비교해서 하루 리뷰를 작성해줘.
+
+반드시 다음 순서로 분석해줘.
+1. 오늘 잘한 점: 구체적인 행동과 시간 사용을 근거로 설명
+2. 오늘 아쉬운 점: 비난하지 말고 개선할 부분을 구체적으로 설명
+3. 어제와 비교: 달라진 행동 패턴과 시간 사용을 비교
+4. 내일을 위한 제안: 실천 가능한 작은 행동 2~3개
+
+기록에 없는 사실은 추측하지 말고, 비교할 자료가 없으면 없다고 말해줘.
+수면 기록이 있으면 수면 시간도 비교해줘.
+
+[오늘 날짜]
+${keyOf(new Date(day.wakeAt))}
+
+[오늘 행동 기록]
+${activities || "기록 없음"}
+
+[어제 행동 기록]
+${previousActivities}
+
+[내가 작성한 하루 돌아보기]
+${document.getElementById("reviewTextarea").value.trim() || "작성 내용 없음"}
+
+분석은 한국어로, 구체적이고 솔직하게 작성해줘.`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(()=>{
+      alert("AI 리뷰용 내용이 복사됐어요. ChatGPT에 붙여넣어 분석을 받아보세요.");
+    }).catch(()=>fallbackCopy(prompt));
+  } else {
+    fallbackCopy(prompt);
+  }
+}
+function fallbackCopy(text) {
+  const area=document.createElement("textarea");
+  area.value=text;
+  area.style.position="fixed";
+  area.style.opacity="0";
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand("copy");
+    alert("AI 리뷰용 내용이 복사됐어요. ChatGPT에 붙여넣어 분석을 받아보세요.");
+  } catch(e) {
+    prompt("아래 내용을 복사해 ChatGPT에 붙여넣어 주세요.",text);
+  }
+  area.remove();
+}
 function resetToday() {
   const active=getActiveSession();
-  const key=active ? active.key : keyOf(currentDate);
+  const key=active?active.key:keyOf(currentDate);
   const day=data.days[key];
-
   if (!day || (!day.wakeAt && !day.activities.length && !day.sleepAt)) {
     alert("초기화할 행동 기록이 없어요.");
     return;
   }
-
   const dateLabel=key.replaceAll("-","/");
-  if (!confirm(`${dateLabel}의 기상·행동·하루 돌아보기·취침 기록을 모두 초기화할까요?`)) return;
-
+  if (!confirm(`${dateLabel}의 기상·행동·하루 돌아보기 기록을 모두 초기화할까요?`)) return;
   delete data.days[key];
   saveData();
-
   currentDate=new Date();
   currentDate.setHours(12,0,0,0);
-
   editingActivityIndex=null;
   render();
   document.getElementById("settingsPanel").style.display="none";
   alert("행동 기록을 초기화했어요.");
 }
-
 function openCalendar() {
   const input=document.getElementById("calendarInput");
   input.value=keyOf(currentDate);
   input.max=todayKey();
-
   if (typeof input.showPicker==="function") {
-    try {
-      input.showPicker();
-      return;
-    } catch(e) {}
+    try { input.showPicker(); return; } catch(e) {}
   }
   input.click();
 }
-
 function selectCalendarDate(value) {
   if (!value) return;
-
   const selected=new Date(value+"T12:00:00");
   const today=new Date();
   today.setHours(12,0,0,0);
-
   if (selected>today) {
     alert("아직 오지 않은 날짜는 선택할 수 없어요.");
     return;
   }
-
   currentDate=selected;
   editingActivityIndex=null;
   render();
 }
-
 function toggleSettings() {
   const panel=document.getElementById("settingsPanel");
   panel.style.display=panel.style.display==="block"?"none":"block";
 }
-
 function backup() {
   const raw=localStorage.getItem(STORAGE_KEY)||"{}";
   const area=document.createElement("textarea");
@@ -1186,7 +861,6 @@ function backup() {
   area.style.opacity="0";
   document.body.appendChild(area);
   area.select();
-
   try {
     document.execCommand("copy");
     alert("백업 데이터가 복사되었어요. 메모장 등에 붙여넣어 보관해주세요.");
@@ -1195,17 +869,13 @@ function backup() {
   }
   area.remove();
 }
-
 function restore() {
   const raw=prompt("백업 데이터를 붙여넣어 주세요.");
   if (!raw) return;
-
   try {
     const restored=JSON.parse(raw);
     if (!restored || typeof restored!=="object") throw new Error("invalid");
-
     if (!confirm("현재 데이터를 백업 데이터로 복원할까요?")) return;
-
     data=restored;
     data.tasks ||= {};
     data.memos ||= [];
@@ -1213,7 +883,6 @@ function restore() {
     data.goals ||= [];
     data.days ||= {};
     data.actionCatalog ||= [];
-
     saveData();
     editingActivityIndex=null;
     render();
@@ -1223,54 +892,34 @@ function restore() {
   }
 }
 
-// 시계와 진행 중인 행동 시간을 실시간 갱신
+// 시계 및 진행 중인 행동 시간 갱신
 setInterval(()=>{
   renderClock();
-
   const active=getActiveSession();
-  if (!active) return;
-  if (keyOf(currentDate)!==active.key) return;
-
-  const items=document.querySelectorAll("#timeline .timeline-item");
-  const activityIndex=active.day.activities.findIndex(a=>!a.end);
-  if (activityIndex<0) return;
-
-  const item=items[activityIndex];
+  if (!active || keyOf(currentDate)!==active.key) return;
+  const index=active.day.activities.findIndex(a=>!a.end);
+  if (index<0) return;
+  const item=document.querySelectorAll("#timeline .timeline-item")[index];
   if (!item) return;
-
   const duration=item.querySelector(".timeline-duration");
-  if (!duration) return;
-
-  const activity=active.day.activities[activityIndex];
-  duration.textContent=durationText(Date.now()-activity.start);
+  if (duration) duration.textContent=durationText(Date.now()-active.day.activities[index].start);
 },1000);
 
 // 좌우 스와이프
-let startX=0;
-let startY=0;
-
+let startX=0,startY=0;
 document.getElementById("app").addEventListener("touchstart",e=>{
   startX=e.changedTouches[0].screenX;
   startY=e.changedTouches[0].screenY;
 },{passive:true});
-
 document.getElementById("app").addEventListener("touchend",e=>{
   const dx=e.changedTouches[0].screenX-startX;
   const dy=e.changedTouches[0].screenY-startY;
-
   if (Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.3) {
     const nextDate=new Date(currentDate);
     nextDate.setDate(nextDate.getDate()+(dx<0?1:-1));
-
     const today=new Date();
     today.setHours(12,0,0,0);
-
-    if (nextDate>today) {
-      currentDate=today;
-    } else {
-      currentDate=nextDate;
-    }
-
+    currentDate=nextDate>today?today:nextDate;
     editingActivityIndex=null;
     render();
   }

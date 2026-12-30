@@ -91,5 +91,39 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+<script>
+(function () {
+  const btn = document.createElement("button");
+  btn.textContent = "💾 데이터 백업";
+  btn.style.cssText = "position:fixed;bottom:15px;right:15px;z-index:99999;padding:13px 18px;border:0;border-radius:25px;background:#294b38;color:white;font-size:14px;";
+
+  btn.onclick = function () {
+    const data = localStorage.getItem("becoming_v01_data");
+    if (!data) {
+      alert("백업할 데이터를 찾지 못했어요.");
+      return;
+    }
+
+    const area = document.createElement("textarea");
+    area.value = data;
+    area.style.cssText = "position:fixed;inset:15%;width:70%;height:60%;z-index:100000;background:white;color:black;font-size:12px;";
+    document.body.appendChild(area);
+
+    const copy = document.createElement("button");
+    copy.textContent = "복사하기";
+    copy.style.cssText = "position:fixed;bottom:10%;left:30%;z-index:100001;padding:12px;";
+    copy.onclick = function () {
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      const ok = document.execCommand("copy");
+      alert(ok ? "복사했어요! 메모장에 붙여넣어 보관해 주세요." : "복사에 실패했어요. 내용을 길게 눌러 복사해 주세요.");
+    };
+    document.body.appendChild(copy);
+  };
+
+  document.body.appendChild(btn);
+})();
+</script>
  
 </body></html>

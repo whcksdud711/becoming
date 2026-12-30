@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "becoming-v2";
+const CACHE_NAME = "becoming-v3";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",

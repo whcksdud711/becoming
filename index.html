@@ -125,5 +125,32 @@ if ("serviceWorker" in navigator) {
   document.body.appendChild(btn);
 })();
 </script>
+
+ <script>
+(function () {
+  const btn = document.createElement("button");
+  btn.textContent = "📥 데이터 복원";
+  btn.style.cssText = "position:fixed;bottom:15px;left:15px;z-index:99999;padding:13px 18px;border:0;border-radius:25px;background:#294b38;color:white;font-size:14px;";
+
+  btn.onclick = function () {
+    const data = prompt("백업한 데이터를 여기에 붙여넣어 주세요.");
+    if (!data) return;
+
+    try {
+      const parsed = JSON.parse(data);
+      if (!parsed || typeof parsed !== "object" || !parsed.tasks || !parsed.memos) {
+        throw new Error("잘못된 백업 데이터");
+      }
+      localStorage.setItem("becoming_v01_data", JSON.stringify(parsed));
+      alert("데이터 복원 성공! 앱을 새로고침해 주세요.");
+      location.reload();
+    } catch (e) {
+      alert("데이터 형식이 올바르지 않아요. 다시 확인해 주세요.");
+    }
+  };
+
+  document.body.appendChild(btn);
+})();
+</script>
  
 </body></html>

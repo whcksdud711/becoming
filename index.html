@@ -122,6 +122,11 @@ header { display:flex; justify-content:space-between; align-items:center; }
   position:fixed; bottom:0; left:0; right:0; z-index:10;
   padding:15px 20px calc(15px + env(safe-area-inset-bottom));
   background:linear-gradient(transparent,var(--bg) 15%);
+  max-height:80vh;
+  max-height:80dvh;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
 }
 .bottom-inner { max-width:520px; margin:auto; }
 .main-btn {
@@ -228,13 +233,13 @@ header { display:flex; justify-content:space-between; align-items:center; }
   <section id="reviewSection" style="display:none">
     <div class="review-card" id="reviewDisplay"></div>
     <div class="ai-review-card" id="savedAIReview" style="display:none">
-      <div class="ai-review-heading">✦ AI 하루 분석</div>
+      <div class="ai-review-heading">AI 리뷰</div>
       <div id="savedAIReviewText"></div>
     </div>
   </section>
 </div>
 
-<div class="bottom-bar">
+<div class="bottom-bar" id="bottomBar">
   <div class="bottom-inner">
     <button class="main-btn" id="mainButton" onclick="mainAction()">기상</button>
 
@@ -248,14 +253,13 @@ header { display:flex; justify-content:space-between; align-items:center; }
       <button class="review-btn" id="reviewButton" onclick="openReview()">하루 돌아보기</button>
 
       <div class="review-editor" id="reviewEditor" style="display:none">
-        <div class="review-question">오늘 하루는 어땠나요?</div>
+        <div class="review-question">오늘 하루를 평가해보세요</div>
         <textarea class="review-textarea" id="reviewTextarea"
-          placeholder="오늘 있었던 일, 느꼈던 감정, 기억하고 싶은 순간을 자유롭게 적어보세요."></textarea>
+          placeholder="오늘 하루를 평가해보세요"></textarea>
 
         <div class="review-actions">
           <button class="review-cancel" type="button" onclick="closeReview()">취소</button>
-          <button class="review-ai" id="aiReviewButton" type="button" onclick="requestAIReview()">✦ AI 리뷰 받기</button>
-          <button class="review-ai" type="button" onclick="copyAIReviewPrompt()">내용 복사</button>
+          <button class="review-ai" id="aiReviewButton" type="button" onclick="requestAIReview()">✦ AI 리뷰</button>
           <button class="review-save" type="button" onclick="finishReviewAndSleep()">취침</button>
         </div>
 
@@ -270,7 +274,7 @@ header { display:flex; justify-content:space-between; align-items:center; }
 
 <script>
 const STORAGE_KEY = "becoming_v01_data";
-const AI_WORKER_URL = "https://becoming-ai.whcksdud711.workers.dev/";
+const AI_WORKER_URL = "https://becoming-ai.workers.dev/";
 
 let data = {};
 try {
@@ -722,6 +726,9 @@ function openReview() {
   setAIStatus("");
   saveData();
   renderTimeline();
+
+  const bottomBar=document.getElementById("bottomBar");
+  bottomBar.scrollTop=bottomBar.scrollHeight;
   document.getElementById("reviewTextarea").focus();
 }
 function closeReview() {
@@ -797,7 +804,9 @@ function buildAIReviewPrompt(day) {
   const previous=data.days[previousKey];
 
   const previousActivities=previous && previous.activities
-    ?previous.activities.map(a=>{
+    ?previous.activities
+      .filter(a=>a.name!=="하루 돌아보기")
+      .map(a=>{
         const end=a.end?formatTime(a.end):"진행 중";
         const duration=a.end
           ?durationText(a.end-a.start)
@@ -806,32 +815,31 @@ function buildAIReviewPrompt(day) {
       }).join("\n")
     :"어제 기록 없음";
 
-  return `너는 BECOMING의 생활 패턴을 분석하는 객관적이고 따뜻한 코치야.
+  return `너는 BECOMING의 생활 기록을 분석하는 객관적인 분석가야.
 
-오늘과 어제의 행동 기록을 비교해서 하루 리뷰를 작성해줘.
+오늘의 행동 기록과 사용자가 작성한 하루 평가를 근거로 냉정하고 객관적인 리뷰를 작성해줘.
 
-반드시 다음 순서로 작성해줘.
+리뷰는 자연스러운 줄글로만 작성해.
+번호, 글머리 기호, 항목별 제목, 인사말, 서론이나 소개 문구는 사용하지 마.
 
-1. 오늘 잘한 점
-구체적인 행동과 시간 사용을 근거로 설명해줘.
+오늘의 시간 사용과 행동 기록을 분석하고, 비효율적으로 사용된 시간이나 반복되는 문제, 계획과 실제 행동 사이의 차이처럼 개선이 필요한 부분을 중심으로 평가해줘.
 
-2. 오늘 아쉬운 점
-비난하지 말고 개선할 부분을 솔직하게 설명해줘.
+어제 기록이 있다면 오늘과 비교해서 달라진 점을 분석해줘. 다만 비교할 근거가 충분하지 않으면 억지로 비교하지 마.
 
-3. 어제와 비교
-달라진 행동 패턴과 시간 사용을 비교해줘.
-비교할 자료가 부족하면 부족하다고 말해줘.
+마지막에는 내일 하루를 더 효율적으로 보내기 위해 무엇을 어떻게 바꾸면 좋을지 구체적으로 조언해줘. 조언은 실제 기록에서 확인되는 문제와 연결되어야 해.
 
-4. 내일을 위한 제안
-실천 가능한 작은 행동 2~3개를 제안해줘.
-
-중요한 원칙:
-- 기록에 없는 사실은 추측하지 마.
+반드시 지켜야 할 원칙:
+- 감정적인 표현, 위로, 격려, 칭찬을 하지 마.
+- 잘한 점을 별도로 언급하거나 나열하지 마.
+- 사용자를 평가하거나 비난하지 말고 행동과 시간 사용을 분석해.
+- 기록에 없는 사실을 추측하거나 만들어내지 마.
 - 기록이 없다는 이유로 실제 활동도 없었다고 단정하지 마.
-- 활동 시간이 짧다고 무조건 나쁜 것으로 판단하지 마.
-- 수면 기록이 있으면 수면 시간도 살펴봐.
-- 사용자를 비난하거나 과도하게 칭찬하지 마.
-- 구체적이고 현실적인 조언을 해줘.
+- 활동 시간이 짧거나 길다는 이유만으로 좋고 나쁨을 판단하지 마.
+- 수면 기록이 있으면 수면 시간도 분석에 반영해.
+- 근거가 부족한 부분은 판단할 수 없다고 명확히 밝혀.
+- 내일을 위한 조언까지만 작성하고 그 이후의 계획은 제시하지 마.
+- 전체 결과는 간결하되 구체적인 근거를 포함해 작성해.
+- 자연스러운 한국어 문단으로 작성해.
 
 [오늘 날짜]
 ${keyOf(new Date(day.wakeAt))}
@@ -840,12 +848,12 @@ ${keyOf(new Date(day.wakeAt))}
 ${activities || "기록 없음"}
 
 [어제 행동 기록]
-${previousActivities}
+${previousActivities || "기록 없음"}
 
 [내가 작성한 하루 돌아보기]
 ${document.getElementById("reviewTextarea").value.trim() || day.reviewText || "작성 내용 없음"}
 
-한국어로 작성하고, 네 가지 항목을 명확하게 구분해줘.`;
+위 자료를 바탕으로 객관적인 줄글 리뷰를 작성해.`;
 }
 function setAIStatus(message) {
   document.getElementById("aiStatus").textContent=message;
@@ -906,6 +914,11 @@ async function requestAIReview() {
 
     showAIResult(result.review);
     setAIStatus("분석이 완료됐어요. 결과는 자동으로 저장됩니다.");
+
+    const bottomBar=document.getElementById("bottomBar");
+    requestAnimationFrame(()=>{
+      bottomBar.scrollTop=bottomBar.scrollHeight;
+    });
   } catch(error) {
     console.error("AI review error:",error);
     setAIStatus(
@@ -915,39 +928,10 @@ async function requestAIReview() {
   } finally {
     aiRequesting=false;
     button.disabled=false;
-    button.textContent="✦ AI 리뷰 받기";
+    button.textContent="✦ AI 리뷰";
   }
 }
 
-/* 기존 AI 리뷰 내용 복사 기능 */
-function copyAIReviewPrompt() {
-  const active=getActiveSession();
-  if (!active) return;
-  const prompt=buildAIReviewPrompt(active.day);
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(prompt).then(()=>{
-      alert("AI 리뷰용 내용이 복사됐어요. ChatGPT에 붙여넣어 분석을 받아보세요.");
-    }).catch(()=>fallbackCopy(prompt));
-  } else {
-    fallbackCopy(prompt);
-  }
-}
-function fallbackCopy(text) {
-  const area=document.createElement("textarea");
-  area.value=text;
-  area.style.position="fixed";
-  area.style.opacity="0";
-  document.body.appendChild(area);
-  area.select();
-  try {
-    document.execCommand("copy");
-    alert("AI 리뷰용 내용이 복사됐어요. ChatGPT에 붙여넣어 분석을 받아보세요.");
-  } catch(e) {
-    prompt("아래 내용을 복사해 ChatGPT에 붙여넣어 주세요.",text);
-  }
-  area.remove();
-}
 function resetToday() {
   const active=getActiveSession();
   const key=active?active.key:keyOf(currentDate);

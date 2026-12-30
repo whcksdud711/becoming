@@ -54,6 +54,7 @@ header {
 .date-area {
   text-align:center;
   padding:30px 0 24px;
+  touch-action:pan-y;
 }
 .date {
   font-size:27px;
@@ -465,6 +466,29 @@ function getDay(key) {
   return data.days[key];
 }
 
+/*
+  취침을 누르기 전까지 진행 중인 하루를 찾습니다.
+  날짜가 바뀌어도 wakeAt이 기록된 날짜를 계속 사용합니다.
+*/
+function getActiveSession() {
+  let result=null;
+
+  Object.keys(data.days).forEach(key=>{
+    const day=data.days[key];
+
+    if (!day || !day.wakeAt || day.sleepAt) return;
+
+    if (
+      !result ||
+      day.wakeAt>result.day.wakeAt
+    ) {
+      result={key,day};
+    }
+  });
+
+  return result;
+}
+
 function formatDate(date) {
   const y=String(date.getFullYear()).slice(-2);
   const m=String(date.getMonth()+1).padStart(2,"0");
@@ -600,11 +624,9 @@ function deleteActivityRecord(index) {
   if (!confirm(message)) return;
 
   if (index>0) {
-    // 앞선 행동의 종료 시간을 삭제한 행동의 종료 시간으로 연장
     const previous=activities[index-1];
     previous.end=activity.end;
   } else if (activities.length>1) {
-    // 첫 행동을 삭제하는 경우 다음 행동의 시작 시간을 앞당김
     const next=activities[index+1];
     next.start=activity.start;
   }
@@ -652,11 +674,8 @@ function renderBottom() {
   const note=document.getElementById("bottomNote");
 
   const isToday=keyOf(currentDate)===todayKey();
-  const day=data.days[todayKey()] || {
-    wakeAt:null,
-    sleepAt:null,
-    activities:[]
-  };
+  const today=data.days[todayKey()];
+  const active=getActiveSession();
 
   button.className="main-btn";
   button.disabled=!isToday;
@@ -665,33 +684,49 @@ function renderBottom() {
   if (!isToday) {
     button.textContent="과거 날짜 기록";
     note.textContent="지난 날짜의 기록을 확인하고 있어요.";
-  } else if (!day.wakeAt) {
-    button.textContent="기상";
-    note.textContent="기상 버튼을 눌러 오늘의 기록을 시작하세요.";
-  } else if (day.sleepAt) {
+    return;
+  }
+
+  // 기상한 날짜가 어제여도 취침 전이면 그 기록을 계속 이어갑니다.
+  if (active) {
+    button.textContent="다른 행동 선택";
+    button.className="main-btn secondary";
+    button.disabled=false;
+    sleepButton.style.display="block";
+    note.textContent="기상한 날짜의 기록을 계속 저장하고 있어요.";
+    return;
+  }
+
+  // 오늘 이미 기상과 취침을 모두 마친 경우
+  if (today && today.wakeAt && today.sleepAt) {
     button.textContent="오늘의 기록 완료";
     button.disabled=true;
     note.textContent="내일 다시 기상 버튼을 눌러주세요.";
-  } else {
-    button.textContent="다른 행동 선택";
-    button.className="main-btn secondary";
-    note.textContent="다음 행동을 선택하면 지금 행동이 종료돼요.";
-    sleepButton.style.display="block";
+    return;
   }
+
+  button.textContent="기상";
+  note.textContent="기상 버튼을 눌러 오늘의 기록을 시작하세요.";
 }
 
 function mainAction() {
-  const day=getDay(todayKey());
+  if (keyOf(currentDate)!==todayKey()) return;
 
-  if (!day.wakeAt) {
-    day.wakeAt=Date.now();
-    saveData();
-    render();
+  const active=getActiveSession();
+
+  if (active) {
     openActionPicker();
     return;
   }
 
-  if (day.sleepAt) return;
+  const day=getDay(todayKey());
+
+  // 오늘 기록을 이미 마친 경우 중복 기상을 막습니다.
+  if (day.wakeAt && day.sleepAt) return;
+
+  day.wakeAt=Date.now();
+  saveData();
+  render();
   openActionPicker();
 }
 
@@ -750,7 +785,6 @@ function moveAction(index,direction) {
 
   if (newIndex<0 || newIndex>=catalog.length) return;
 
-  // 배열의 두 항목 위치를 서로 교환
   [catalog[index],catalog[newIndex]]=
     [catalog[newIndex],catalog[index]];
 
@@ -769,11 +803,21 @@ function deleteAction(index) {
 }
 
 function chooseAction(name) {
-  const day=getDay(todayKey());
+  // 날짜가 바뀌었어도 진행 중인 기상 기록에 행동을 추가합니다.
+  const active=getActiveSession();
+
+  if (!active) {
+    alert("진행 중인 하루 기록이 없어요. 먼저 기상 버튼을 눌러주세요.");
+    closeModal("actionOverlay");
+    render();
+    return;
+  }
+
+  const day=active.day;
   const now=Date.now();
 
-  const active=day.activities.find(a=>!a.end);
-  if (active) active.end=now;
+  const currentActivity=day.activities.find(a=>!a.end);
+  if (currentActivity) currentActivity.end=now;
 
   day.activities.push({
     name,
@@ -810,13 +854,23 @@ function saveCustomAction() {
 }
 
 function goToSleep() {
-  const day=getDay(todayKey());
-  if (!day.wakeAt || day.sleepAt) return;
+  // 취침도 오늘 날짜가 아닌 기상 날짜에 저장합니다.
+  const active=getActiveSession();
 
-  const active=day.activities.find(a=>!a.end);
-  if (active) active.end=Date.now();
+  if (!active) {
+    alert("진행 중인 하루 기록이 없어요.");
+    render();
+    return;
+  }
 
-  day.sleepAt=Date.now();
+  const day=active.day;
+  const now=Date.now();
+
+  const currentActivity=day.activities.find(a=>!a.end);
+  if (currentActivity) currentActivity.end=now;
+
+  day.sleepAt=now;
+
   saveData();
   render();
 }
@@ -908,7 +962,7 @@ function restore() {
   }
 }
 
-// 좌우 스와이프
+// 좌우 스와이프: 과거 날짜와 오늘까지만 이동 가능
 let startX=0;
 let startY=0;
 
@@ -922,7 +976,19 @@ document.getElementById("app").addEventListener("touchend",e=>{
   const dy=e.changedTouches[0].screenY-startY;
 
   if (Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.3) {
-    currentDate.setDate(currentDate.getDate()+(dx<0?1:-1));
+    const nextDate=new Date(currentDate);
+    nextDate.setDate(nextDate.getDate()+(dx<0?1:-1));
+
+    const today=new Date();
+    today.setHours(12,0,0,0);
+
+    // 오늘보다 미래 날짜로는 이동하지 않습니다.
+    if (nextDate>today) {
+      currentDate=today;
+    } else {
+      currentDate=nextDate;
+    }
+
     render();
   }
 },{passive:true});

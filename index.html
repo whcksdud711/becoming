@@ -70,102 +70,43 @@ header {
   font-weight:750;
   margin:22px 0 12px;
 }
-.goals-area { margin-bottom:25px; }
-.goal-list {
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-}
-.goal-card {
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:14px 15px;
-}
-.goal-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:10px;
-}
-.goal-name {
-  font-size:14px;
-  font-weight:650;
-  line-height:1.5;
-}
-.dday {
-  white-space:nowrap;
-  color:var(--green);
-  background:var(--green-light);
-  border-radius:20px;
-  padding:5px 9px;
-  font-size:11px;
-  font-weight:700;
-}
-.goal-date {
-  font-size:11px;
-  color:var(--muted);
-  margin-top:6px;
-}
-.goal-actions {
-  display:flex;
-  justify-content:flex-end;
-  margin-top:8px;
-}
-.text-btn {
-  border:0;
-  background:transparent;
-  color:var(--green);
-  font-size:11px;
-  padding:5px;
-}
-.empty-goals {
-  padding:16px;
-  border:1px dashed #d9dbd3;
-  border-radius:14px;
-  color:var(--muted);
-  font-size:12px;
-  text-align:center;
-}
 .timeline-card {
   background:var(--card);
   border:1px solid var(--line);
   border-radius:18px;
-  padding:17px;
+  padding:12px 14px;
 }
 .timeline {
   display:flex;
   flex-direction:column;
 }
 .timeline-item {
-  display:flex;
-  gap:12px;
-  padding:14px 0;
+  display:grid;
+  grid-template-columns:88px 58px minmax(0,1fr);
+  align-items:center;
+  gap:5px;
+  padding:15px 0;
   border-bottom:1px solid #f0f0eb;
 }
 .timeline-item:last-child { border-bottom:0; }
-.timeline-dot {
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  background:var(--green);
-  margin-top:5px;
-  flex-shrink:0;
-}
-.timeline-main { flex:1; min-width:0; }
-.timeline-name {
-  font-size:14px;
-  font-weight:650;
-}
 .timeline-time {
-  font-size:11px;
-  color:var(--muted);
-  margin-top:5px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--text);
+  white-space:nowrap;
+  letter-spacing:-.4px;
 }
 .timeline-duration {
-  font-size:11px;
+  font-size:10px;
   color:var(--green);
-  margin-top:4px;
+  white-space:nowrap;
+  letter-spacing:-.5px;
+}
+.timeline-name {
+  font-size:13px;
+  font-weight:650;
+  min-width:0;
+  overflow-wrap:anywhere;
 }
 .empty-timeline {
   padding:25px 8px;
@@ -294,27 +235,48 @@ header {
   display:flex;
   align-items:center;
   gap:8px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:4px;
+}
+.action-row.dragging {
+  opacity:.45;
+  border-color:var(--green);
+}
+.drag-handle {
+  width:34px;
+  height:43px;
+  flex-shrink:0;
+  border:0;
+  background:transparent;
+  color:#9a9e96;
+  font-size:21px;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
 }
 .action-choice {
   flex:1;
-  border:1px solid var(--line);
-  background:white;
+  min-width:0;
+  border:0;
+  background:transparent;
   color:var(--text);
-  border-radius:12px;
-  padding:15px 13px;
+  border-radius:9px;
+  padding:11px 5px;
   text-align:left;
   font-size:14px;
 }
 .action-choice:active {
   background:var(--green-light);
-  border-color:var(--green);
 }
 .delete-action {
-  width:40px;
-  height:45px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:white;
+  width:36px;
+  height:40px;
+  flex-shrink:0;
+  border:0;
+  border-radius:9px;
+  background:transparent;
   color:#a2a69f;
   font-size:19px;
 }
@@ -355,6 +317,14 @@ header {
   font-size:14px;
   font-weight:700;
 }
+@media(max-width:360px) {
+  .timeline-item {
+    grid-template-columns:80px 52px minmax(0,1fr);
+    gap:4px;
+  }
+  .timeline-time,.timeline-name { font-size:12px; }
+  .timeline-duration { font-size:9px; }
+}
 @media(min-width:600px) {
   .overlay { align-items:center; padding:20px; }
   .modal { border-radius:22px; }
@@ -372,11 +342,6 @@ header {
   <section class="date-area">
     <div class="date" id="dateText"></div>
     <div class="weekday" id="weekdayText"></div>
-  </section>
-
-  <section class="goals-area">
-    <div class="section-title">나의 목표</div>
-    <div class="goal-list" id="goalList"></div>
   </section>
 
   <section>
@@ -405,7 +370,6 @@ header {
   </div>
 </div>
 
-<!-- 행동 선택 -->
 <div class="overlay" id="actionOverlay" onclick="outsideClose(event,'actionOverlay')">
   <div class="modal">
     <div class="modal-head">
@@ -413,14 +377,14 @@ header {
       <button class="close-btn" onclick="closeModal('actionOverlay')">×</button>
     </div>
     <div class="modal-description">
-      행동을 선택하면 이전 행동이 자동으로 종료돼요.
+      행동을 선택하면 이전 행동이 자동으로 종료돼요.<br>
+      ≡ 손잡이를 움직여 행동 순서를 바꿀 수 있어요.
     </div>
     <div class="action-list" id="actionList"></div>
     <button class="add-action" onclick="openCustomAction()">＋ 새로운 행동 추가</button>
   </div>
 </div>
 
-<!-- 새 행동 추가 -->
 <div class="overlay" id="customOverlay" onclick="outsideClose(event,'customOverlay')">
   <div class="modal">
     <div class="modal-head">
@@ -430,21 +394,6 @@ header {
     <label class="field-label" for="customActionName">행동 이름</label>
     <input class="field" id="customActionName" placeholder="예: 강아지 산책">
     <button class="primary-btn" onclick="saveCustomAction()">추가하고 시작하기</button>
-  </div>
-</div>
-
-<!-- 목표 추가 -->
-<div class="overlay" id="goalOverlay" onclick="outsideClose(event,'goalOverlay')">
-  <div class="modal">
-    <div class="modal-head">
-      <div class="modal-title">새로운 목표</div>
-      <button class="close-btn" onclick="closeModal('goalOverlay')">×</button>
-    </div>
-    <label class="field-label" for="goalName">이루고 싶은 목표</label>
-    <input class="field" id="goalName" placeholder="예: 영어로 자유롭게 대화하기">
-    <label class="field-label" for="goalDate">목표 날짜</label>
-    <input class="field" id="goalDate" type="date">
-    <button class="primary-btn" onclick="addGoal()">목표 저장하기</button>
   </div>
 </div>
 
@@ -541,60 +490,8 @@ function render() {
   document.getElementById("weekdayText").textContent=
     ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"][currentDate.getDay()];
 
-  renderGoals();
   renderTimeline();
   renderBottom();
-}
-
-function renderGoals() {
-  const area=document.getElementById("goalList");
-  area.innerHTML="";
-
-  if (!data.goals.length) {
-    const empty=document.createElement("div");
-    empty.className="empty-goals";
-    empty.textContent="아직 등록된 목표가 없어요.";
-    area.append(empty);
-  } else {
-    data.goals.forEach(goal=>{
-      const target=new Date(goal.date+"T12:00:00");
-      const today=new Date();
-      today.setHours(12,0,0,0);
-      const diff=dayDiff(today,target);
-
-      const card=document.createElement("div");
-      card.className="goal-card";
-
-      const top=document.createElement("div");
-      top.className="goal-top";
-
-      const name=document.createElement("div");
-      name.className="goal-name";
-      name.textContent=goal.name;
-
-      const dday=document.createElement("div");
-      dday.className="dday";
-      dday.textContent=diff>0?`D-${diff}`:diff===0?"D-DAY":`D+${Math.abs(diff)}`;
-
-      top.append(name,dday);
-
-      const date=document.createElement("div");
-      date.className="goal-date";
-      date.textContent="목표 날짜 · "+goal.date.replaceAll("-",".");
-
-      card.append(top,date);
-      area.append(card);
-    });
-  }
-
-  const actions=document.createElement("div");
-  actions.className="goal-actions";
-  const add=document.createElement("button");
-  add.className="text-btn";
-  add.textContent="+ 목표 추가";
-  add.onclick=openGoalModal;
-  actions.append(add);
-  area.append(actions);
 }
 
 function renderTimeline() {
@@ -615,7 +512,7 @@ function renderTimeline() {
     area.append(empty);
   } else {
     if (day.wakeAt) {
-      addTimelineItem(area,"기상",formatTime(day.wakeAt),"");
+      addTimelineItem(area,formatTime(day.wakeAt),"","기상");
     }
 
     day.activities.forEach(activity=>{
@@ -623,47 +520,36 @@ function renderTimeline() {
       const range=`${formatTime(activity.start)} – ${endText}`;
       const duration=activity.end
         ? durationText(activity.end-activity.start)
-        : "현재 진행 중";
+        : "진행 중";
 
-      addTimelineItem(area,activity.name,range,duration);
+      addTimelineItem(area,range,duration,activity.name);
     });
 
     if (day.sleepAt) {
-      addTimelineItem(area,"취침",formatTime(day.sleepAt),"");
+      addTimelineItem(area,formatTime(day.sleepAt),"","취침");
     }
   }
 
   renderSleepInfo(key);
 }
 
-function addTimelineItem(area,name,time,duration) {
+function addTimelineItem(area,time,duration,name) {
   const item=document.createElement("div");
   item.className="timeline-item";
-
-  const dot=document.createElement("div");
-  dot.className="timeline-dot";
-
-  const main=document.createElement("div");
-  main.className="timeline-main";
-
-  const title=document.createElement("div");
-  title.className="timeline-name";
-  title.textContent=name;
 
   const timeEl=document.createElement("div");
   timeEl.className="timeline-time";
   timeEl.textContent=time;
 
-  main.append(title,timeEl);
+  const durationEl=document.createElement("div");
+  durationEl.className="timeline-duration";
+  durationEl.textContent=duration;
 
-  if (duration) {
-    const durationEl=document.createElement("div");
-    durationEl.className="timeline-duration";
-    durationEl.textContent=duration;
-    main.append(durationEl);
-  }
+  const nameEl=document.createElement("div");
+  nameEl.className="timeline-name";
+  nameEl.textContent=name;
 
-  item.append(dot,main);
+  item.append(timeEl,durationEl,nameEl);
   area.append(item);
 }
 
@@ -754,6 +640,14 @@ function openActionPicker() {
   data.actionCatalog.forEach((name,index)=>{
     const row=document.createElement("div");
     row.className="action-row";
+    row.dataset.index=index;
+
+    const handle=document.createElement("button");
+    handle.className="drag-handle";
+    handle.type="button";
+    handle.textContent="≡";
+    handle.title="길게 눌러 순서 변경";
+    enableDrag(handle,row);
 
     const choose=document.createElement("button");
     choose.className="action-choice";
@@ -766,11 +660,55 @@ function openActionPicker() {
     remove.title="행동 목록에서 삭제";
     remove.onclick=()=>deleteAction(index);
 
-    row.append(choose,remove);
+    row.append(handle,choose,remove);
     list.append(row);
   });
 
   openModal("actionOverlay");
+}
+
+function enableDrag(handle,row) {
+  handle.addEventListener("pointerdown",event=>{
+    if (event.button!==0) return;
+    event.preventDefault();
+
+    const list=document.getElementById("actionList");
+    row.classList.add("dragging");
+    handle.setPointerCapture(event.pointerId);
+
+    function move(e) {
+      const target=document.elementFromPoint(e.clientX,e.clientY);
+      const targetRow=target?.closest(".action-row");
+
+      if (!targetRow || targetRow===row || targetRow.parentElement!==list) return;
+
+      const rect=targetRow.getBoundingClientRect();
+      const insertAfter=e.clientY>rect.top+rect.height/2;
+
+      if (insertAfter) {
+        list.insertBefore(row,targetRow.nextSibling);
+      } else {
+        list.insertBefore(row,targetRow);
+      }
+    }
+
+    function finish() {
+      row.classList.remove("dragging");
+      handle.removeEventListener("pointermove",move);
+      handle.removeEventListener("pointerup",finish);
+      handle.removeEventListener("pointercancel",finish);
+
+      data.actionCatalog=Array.from(list.querySelectorAll(".action-row"))
+        .map(item=>item.querySelector(".action-choice").textContent);
+
+      saveData();
+      openActionPicker();
+    }
+
+    handle.addEventListener("pointermove",move);
+    handle.addEventListener("pointerup",finish);
+    handle.addEventListener("pointercancel",finish);
+  });
 }
 
 function deleteAction(index) {
@@ -834,32 +772,6 @@ function goToSleep() {
   render();
 }
 
-function openGoalModal() {
-  document.getElementById("goalName").value="";
-  document.getElementById("goalDate").value="";
-  openModal("goalOverlay");
-}
-
-function addGoal() {
-  const name=document.getElementById("goalName").value.trim();
-  const date=document.getElementById("goalDate").value;
-
-  if (!name || !date) {
-    alert("목표와 목표 날짜를 입력해주세요.");
-    return;
-  }
-
-  data.goals.push({
-    id:"goal_"+Date.now(),
-    name,
-    date
-  });
-
-  saveData();
-  closeModal("goalOverlay");
-  render();
-}
-
 function resetToday() {
   const key=todayKey();
   const day=data.days[key];
@@ -869,7 +781,7 @@ function resetToday() {
     return;
   }
 
-  if (!confirm("오늘의 기상·행동·취침 기록을 모두 초기화할까요?\n목표와 행동 목록은 그대로 유지돼요.")) return;
+  if (!confirm("오늘의 기상·행동·취침 기록을 모두 초기화할까요?\n행동 목록은 그대로 유지돼요.")) return;
 
   delete data.days[key];
   saveData();
@@ -947,7 +859,6 @@ function restore() {
   }
 }
 
-// 좌우 스와이프
 let startX=0;
 let startY=0;
 

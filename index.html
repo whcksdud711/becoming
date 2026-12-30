@@ -1,451 +1,938 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17221f">
-<link rel="manifest" href="./manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f4ef">
 <title>BECOMING</title>
-
 <style>
 :root {
   --bg:#f5f4ef;
   --card:#fff;
-  --ink:#202923;
-  --muted:#788078;
-  --line:#e8e8e1;
   --green:#315b49;
-  --soft:#e8eee9;
+  --green-light:#e8eee9;
+  --text:#252923;
+  --muted:#858980;
+  --line:#e9e9e2;
+  --danger:#b45d52;
 }
-* {box-sizing:border-box}
+* { box-sizing:border-box; }
 body {
   margin:0;
   background:var(--bg);
-  color:var(--ink);
-  font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
 }
-button,input {font:inherit}
-button {cursor:pointer}
-.app {
-  max-width:720px;
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+#app {
+  max-width:560px;
   min-height:100vh;
   margin:auto;
-  padding:22px 18px 120px;
+  padding:22px 20px 110px;
+  position:relative;
 }
-.top {
+header {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin:6px 0 55px;
 }
 .brand {
-  font-size:14px;
+  font-size:17px;
   font-weight:800;
-  letter-spacing:3px;
+  letter-spacing:2px;
+  color:var(--green);
 }
-.todayBtn {
-  border:0;
-  background:var(--soft);
+.small-btn {
+  border:1px solid var(--line);
+  background:transparent;
   color:var(--green);
   padding:8px 13px;
   border-radius:20px;
   font-size:12px;
-  font-weight:700;
 }
-.dateArea {
+.date-area {
   text-align:center;
-  margin-bottom:40px;
+  padding:30px 0 22px;
 }
 .date {
-  font-size:30px;
-  font-weight:750;
-  letter-spacing:-1px;
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:1px;
 }
 .weekday {
   color:var(--muted);
   font-size:13px;
-  margin-top:7px;
+  margin-top:6px;
 }
-h2 {
-  font-size:18px;
-  margin:0 0 15px;
+.section-title {
+  font-size:15px;
+  font-weight:750;
+  margin:22px 0 12px;
 }
-.card {
+.goals-area { margin-bottom:22px; }
+.goal-list {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.goal-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:14px 15px;
+}
+.goal-top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.goal-name {
+  font-size:14px;
+  font-weight:650;
+  line-height:1.5;
+}
+.dday {
+  white-space:nowrap;
+  color:var(--green);
+  background:var(--green-light);
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:11px;
+  font-weight:700;
+}
+.goal-date {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:6px;
+}
+.empty-goals {
+  padding:17px;
+  border:1px dashed #d9dbd3;
+  border-radius:14px;
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+}
+.task-card {
   background:var(--card);
   border:1px solid var(--line);
   border-radius:18px;
-  padding:18px;
+  padding:16px;
+}
+.progress-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+.progress-label {
+  color:var(--muted);
+  font-size:12px;
+}
+.progress-value {
+  color:var(--green);
+  font-weight:750;
+  font-size:13px;
+}
+.progress-track {
+  height:6px;
+  border-radius:10px;
+  background:#edf0eb;
+  overflow:hidden;
+  margin-bottom:15px;
+}
+.progress-fill {
+  height:100%;
+  background:var(--green);
+  border-radius:10px;
+  transition:width .2s;
+}
+.task-list {
+  display:flex;
+  flex-direction:column;
+  gap:0;
 }
 .task {
   display:flex;
-  gap:12px;
-  align-items:center;
-  padding:14px 0;
+  align-items:flex-start;
+  gap:11px;
+  padding:13px 0;
   border-bottom:1px solid #f0f0eb;
 }
-.task:last-child {border:0}
-.task input {
+.task:last-child { border-bottom:0; }
+.task-check {
+  appearance:none;
   width:20px;
   height:20px;
-  accent-color:var(--green);
+  border:1.5px solid #c9cec6;
+  border-radius:50%;
   flex-shrink:0;
+  margin:1px 0 0;
+  position:relative;
 }
-.taskmain {
-  flex:1;
-  min-width:0;
+.task-check:checked {
+  background:var(--green);
+  border-color:var(--green);
 }
-.taskname {
-  font-size:15px;
-  font-weight:600;
+.task-check:checked:after {
+  content:"✓";
+  color:white;
+  position:absolute;
+  font-size:13px;
+  left:4px;
+  top:0;
+}
+.task-main { flex:1; min-width:0; }
+.task-name {
+  font-size:14px;
+  line-height:1.5;
   overflow-wrap:anywhere;
 }
-.taskname.done {
+.task.done .task-name {
+  color:#a0a49d;
   text-decoration:line-through;
-  color:#929990;
 }
-.tasktime {
+.task-goal {
   font-size:11px;
-  color:var(--muted);
-  margin-top:4px;
+  color:var(--green);
+  margin-top:5px;
 }
-.delete {
+.delete-task {
   border:0;
-  background:#f2f3ef;
-  border-radius:8px;
-  padding:7px 10px;
-  color:#788078;
-  font-size:12px;
+  background:transparent;
+  color:#b5b8b1;
+  padding:2px 5px;
+  font-size:17px;
 }
-.empty {
-  padding:35px 5px;
+.empty-tasks {
   text-align:center;
+  padding:28px 10px;
   color:var(--muted);
   font-size:13px;
   line-height:1.7;
 }
-.addButton {
+.bottom-tools {
+  display:flex;
+  gap:8px;
+  margin-top:20px;
+}
+.tool-btn {
+  border:1px solid var(--line);
+  background:transparent;
+  border-radius:10px;
+  padding:8px 12px;
+  color:var(--muted);
+  font-size:11px;
+}
+.fab-wrap {
   position:fixed;
-  right:max(22px, calc((100vw - 680px)/2));
-  bottom:28px;
+  right:max(22px, calc((100vw - 560px)/2 + 22px));
+  bottom:25px;
+  z-index:10;
+}
+.fab {
   width:58px;
   height:58px;
   border:0;
   border-radius:50%;
   background:var(--green);
   color:white;
-  font-size:32px;
+  font-size:30px;
   font-weight:300;
-  box-shadow:0 5px 18px #0002;
-  z-index:10;
+  box-shadow:0 5px 18px #315b4930;
 }
-.utility {
-  position:fixed;
-  left:12px;
-  bottom:12px;
-  display:flex;
-  gap:6px;
-  z-index:10;
+.action-menu {
+  display:none;
+  position:absolute;
+  right:0;
+  bottom:70px;
+  width:170px;
+  padding:7px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:0 8px 30px #00000014;
 }
-.utility button {
+.action-menu.show { display:block; }
+.action-menu button {
+  width:100%;
+  text-align:left;
   border:0;
-  border-radius:20px;
-  padding:8px 11px;
-  background:#e8eee9;
-  color:var(--green);
-  font-size:11px;
+  background:white;
+  padding:13px 12px;
+  border-radius:9px;
+  color:var(--text);
+  font-size:13px;
 }
-.modal {
+.action-menu button:active { background:var(--green-light); }
+.overlay {
   display:none;
   position:fixed;
   inset:0;
-  background:#0006;
+  background:#171b1880;
   z-index:20;
-  align-items:center;
+  align-items:flex-end;
   justify-content:center;
-  padding:22px;
 }
-.modal.show {display:flex}
-.modalbox {
+.overlay.show { display:flex; }
+.modal {
   width:100%;
-  max-width:400px;
-  background:white;
-  border-radius:20px;
-  padding:22px;
+  max-width:560px;
+  max-height:88vh;
+  overflow:auto;
+  background:var(--bg);
+  border-radius:22px 22px 0 0;
+  padding:23px 20px 32px;
 }
-.modalbox h3 {
-  margin:0 0 18px;
-  font-size:18px;
+.modal-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+.modal-title { font-size:18px; font-weight:750; }
+.close-btn {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:24px;
+}
+.field-label {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin:16px 0 8px;
 }
 .field {
   width:100%;
   border:1px solid var(--line);
-  border-radius:10px;
+  border-radius:12px;
   padding:13px;
-  margin-bottom:10px;
+  background:white;
+  color:var(--text);
   outline:none;
+  font-size:14px;
 }
-.field:focus {border-color:#8aa494}
-.modalactions {
-  display:flex;
-  justify-content:flex-end;
-  gap:8px;
-  margin-top:8px;
-}
-.modalactions button {
+.field:focus { border-color:var(--green); }
+.primary-btn {
+  width:100%;
   border:0;
-  border-radius:10px;
-  padding:11px 16px;
+  border-radius:12px;
+  padding:14px;
+  margin-top:20px;
+  background:var(--green);
+  color:white;
+  font-size:14px;
+  font-weight:700;
 }
-.cancel {background:#f1f2ee;color:#59635b}
-.confirm {background:var(--green);color:white;font-weight:650}
+.review-intro {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:-10px;
+  margin-bottom:18px;
+}
+.review-stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.stat-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px;
+}
+.stat-label {
+  font-size:11px;
+  color:var(--muted);
+}
+.stat-number {
+  font-size:27px;
+  font-weight:750;
+  color:var(--green);
+  margin-top:5px;
+}
+.stat-note {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+.review-subtitle {
+  font-size:13px;
+  font-weight:700;
+  margin:22px 0 10px;
+}
+.review-task {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:11px 12px;
+  font-size:13px;
+  margin-bottom:7px;
+}
+.review-task.missed { color:#9a625b; }
+.review-prompt {
+  font-size:15px;
+  font-weight:700;
+  margin:22px 0 9px;
+}
+.review-hint {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:10px;
+}
+textarea.field {
+  min-height:145px;
+  resize:vertical;
+  line-height:1.7;
+}
+.saved-note {
+  color:var(--green);
+  font-size:12px;
+  text-align:center;
+  margin-top:10px;
+}
+@media(min-width:600px) {
+  .overlay { align-items:center; padding:20px; }
+  .modal { border-radius:22px; }
+}
 </style>
 </head>
-
 <body>
-<div class="app" id="app">
-
-  <div class="top">
+<div id="app">
+  <header>
     <div class="brand">BECOMING</div>
-    <button class="todayBtn" onclick="goToday()">오늘로</button>
-  </div>
+    <button class="small-btn" onclick="goToday()">오늘로</button>
+  </header>
 
-  <div class="dateArea">
-    <div class="date" id="date"></div>
-    <div class="weekday" id="weekday"></div>
-  </div>
+  <section class="date-area">
+    <div class="date" id="dateText"></div>
+    <div class="weekday" id="weekdayText"></div>
+  </section>
 
-  <div class="card">
-    <h2>할 일</h2>
-    <div id="tasks"></div>
-  </div>
+  <section class="goals-area">
+    <div class="section-title">나의 목표</div>
+    <div class="goal-list" id="goalList"></div>
+  </section>
 
-</div>
-
-<button class="addButton" onclick="openAdd()">+</button>
-
-<div class="utility">
-  <button onclick="backup()">💾 백업</button>
-  <button onclick="restore()">📥 복원</button>
-</div>
-
-<div class="modal" id="addModal">
-  <div class="modalbox">
-    <h3>할 일 추가</h3>
-    <input class="field" id="taskName" placeholder="무엇을 할까요?">
-    <input class="field" id="taskTime" type="time">
-    <div class="modalactions">
-      <button class="cancel" onclick="closeAdd()">취소</button>
-      <button class="confirm" onclick="addTask()">추가하기</button>
+  <section>
+    <div class="section-title">할 일</div>
+    <div class="task-card">
+      <div class="progress-row">
+        <span class="progress-label">오늘의 실천</span>
+        <span class="progress-value" id="todayProgress">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="task-list" id="taskList"></div>
     </div>
+  </section>
+
+  <div class="bottom-tools">
+    <button class="tool-btn" onclick="backup()">백업</button>
+    <button class="tool-btn" onclick="restore()">복원</button>
+  </div>
+</div>
+
+<div class="fab-wrap">
+  <div class="action-menu" id="actionMenu">
+    <button onclick="openGoalModal()">🎯 목표 추가</button>
+    <button onclick="openTaskModal()">＋ 할 일 추가</button>
+    <button onclick="openReviewModal()">✎ 하루 돌아보기</button>
+  </div>
+  <button class="fab" id="fab" onclick="toggleMenu()">+</button>
+</div>
+
+<!-- 목표 추가 -->
+<div class="overlay" id="goalOverlay" onclick="outsideClose(event,'goalOverlay')">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">새로운 목표</div>
+      <button class="close-btn" onclick="closeModal('goalOverlay')">×</button>
+    </div>
+    <label class="field-label" for="goalName">이루고 싶은 목표</label>
+    <input class="field" id="goalName" placeholder="예: 영어로 자유롭게 대화하기">
+    <label class="field-label" for="goalDate">목표 날짜 (D-day)</label>
+    <input class="field" id="goalDate" type="date">
+    <button class="primary-btn" onclick="addGoal()">목표 저장하기</button>
+  </div>
+</div>
+
+<!-- 할 일 추가 -->
+<div class="overlay" id="taskOverlay" onclick="outsideClose(event,'taskOverlay')">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">오늘의 할 일</div>
+      <button class="close-btn" onclick="closeModal('taskOverlay')">×</button>
+    </div>
+    <label class="field-label" for="taskName">무엇을 실천할까요?</label>
+    <input class="field" id="taskName" placeholder="예: 영어 단어 20개 외우기">
+    <label class="field-label" for="taskGoal">어떤 목표를 위한 일인가요?</label>
+    <select class="field" id="taskGoal">
+      <option value="">목표 선택 안 함</option>
+    </select>
+    <button class="primary-btn" onclick="addTask()">할 일 저장하기</button>
+  </div>
+</div>
+
+<!-- 하루 돌아보기 -->
+<div class="overlay" id="reviewOverlay" onclick="outsideClose(event,'reviewOverlay')">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">하루 돌아보기</div>
+      <button class="close-btn" onclick="closeModal('reviewOverlay')">×</button>
+    </div>
+    <div class="review-intro" id="reviewDate"></div>
+
+    <div class="review-stats">
+      <div class="stat-card">
+        <div class="stat-label">오늘의 실천율</div>
+        <div class="stat-number" id="reviewTodayRate">0%</div>
+        <div class="stat-note" id="reviewTodayCount"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">어제의 실천율</div>
+        <div class="stat-number" id="reviewYesterdayRate">-</div>
+        <div class="stat-note" id="reviewComparison"></div>
+      </div>
+    </div>
+
+    <div class="review-subtitle">오늘 실천하지 못한 일</div>
+    <div id="missedTasks"></div>
+
+    <div class="review-prompt">오늘 하루는 어땠나요?</div>
+    <div class="review-hint">잘한 일도, 아쉬웠던 일도 편하게 적어보세요. 정답은 없어요.</div>
+    <textarea class="field" id="journalText" placeholder="오늘은 이런 하루였어요..."></textarea>
+    <button class="primary-btn" onclick="saveReview()">오늘의 기록 저장하기</button>
+    <div class="saved-note" id="savedNote"></div>
   </div>
 </div>
 
 <script>
-const key = 'becoming_v01_data';
+const STORAGE_KEY = "becoming_v01_data";
 
-let data;
+let data = {};
 try {
-  data = JSON.parse(localStorage.getItem(key)) ||
-    {tasks:{},memos:[],reviews:{}};
+  data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 } catch(e) {
-  data = {tasks:{},memos:[],reviews:{}};
+  data = {};
+}
+data.tasks ||= {};
+data.memos ||= [];
+data.reviews ||= {};
+data.goals ||= [];
+
+let currentDate = new Date();
+currentDate.setHours(12,0,0,0);
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
-if (!data.tasks) data.tasks = {};
-
-function formatKey(date) {
+function dateKey(date) {
   const y = date.getFullYear();
-  const m = String(date.getMonth()+1).padStart(2,'0');
-  const d = String(date.getDate()).padStart(2,'0');
+  const m = String(date.getMonth()+1).padStart(2,"0");
+  const d = String(date.getDate()).padStart(2,"0");
   return `${y}-${m}-${d}`;
 }
 
-function parseKey(key) {
-  const [y,m,d] = key.split('-').map(Number);
-  return new Date(y,m-1,d);
+function dateFromKey(key) {
+  const [y,m,d] = key.split("-").map(Number);
+  return new Date(y,m-1,d,12);
 }
 
-function shiftDate(amount) {
-  const next = parseKey(currentDate);
-  next.setDate(next.getDate()+amount);
-  currentDate = formatKey(next);
-  render();
+function displayDate(date) {
+  const y = String(date.getFullYear()).slice(-2);
+  const m = String(date.getMonth()+1).padStart(2,"0");
+  const d = String(date.getDate()).padStart(2,"0");
+  return `${y}/${m}/${d}`;
 }
 
-let currentDate = formatKey(new Date());
-
-function save() {
-  localStorage.setItem(key,JSON.stringify(data));
+function dayDiff(from,to) {
+  return Math.round((to-from)/86400000);
 }
 
-function list() {
-  if (!data.tasks[currentDate]) {
-    data.tasks[currentDate] = [];
-  }
-  return data.tasks[currentDate];
+function getTasks(key) {
+  return data.tasks[key] || [];
+}
+
+function getRate(key) {
+  const tasks = getTasks(key);
+  if (!tasks.length) return null;
+  return Math.round(tasks.filter(t=>t.done).length/tasks.length*100);
 }
 
 function render() {
-  const date = parseKey(currentDate);
-  const today = formatKey(new Date());
+  const key = dateKey(currentDate);
+  document.getElementById("dateText").textContent = displayDate(currentDate);
+  document.getElementById("weekdayText").textContent =
+    ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"][currentDate.getDay()];
 
-  document.getElementById('date').textContent =
-    `${String(date.getFullYear()).slice(2)}/${String(date.getMonth()+1).padStart(2,'0')}/${String(date.getDate()).padStart(2,'0')}`;
-
-  document.getElementById('weekday').textContent =
-    date.toLocaleDateString('ko-KR',{weekday:'long'}) +
-    (currentDate === today ? ' · 오늘' : '');
-
-  const tasks = list();
-
-  document.getElementById('tasks').innerHTML =
-    tasks.length
-    ? tasks.map((t,i) => `
-      <div class="task">
-        <input type="checkbox"
-          ${t.done ? 'checked' : ''}
-          onchange="toggleTask(${i})">
-        <div class="taskmain">
-          <div class="taskname ${t.done ? 'done' : ''}">
-            ${esc(t.name)}
-          </div>
-          ${t.time ? `<div class="tasktime">${esc(t.time)}</div>` : ''}
-        </div>
-        <button class="delete" onclick="removeTask(${i})">삭제</button>
-      </div>
-    `).join('')
-    : '<div class="empty">아직 등록한 할 일이 없어요.<br>오른쪽 아래 + 버튼으로 추가해 보세요.</div>';
+  renderGoals();
+  renderTasks();
 }
 
-function esc(s) {
-  return String(s).replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;',
-    '"':'&quot;',"'":'&#39;'
-  }[c]));
-}
+function renderGoals() {
+  const area = document.getElementById("goalList");
+  area.innerHTML = "";
 
-function openAdd() {
-  document.getElementById('addModal').classList.add('show');
-  document.getElementById('taskName').value = '';
-  document.getElementById('taskTime').value = '';
-  setTimeout(()=>document.getElementById('taskName').focus(),100);
-}
-
-function closeAdd() {
-  document.getElementById('addModal').classList.remove('show');
-}
-
-function addTask() {
-  const name = document.getElementById('taskName').value.trim();
-  const time = document.getElementById('taskTime').value;
-
-  if (!name) {
-    document.getElementById('taskName').focus();
+  if (!data.goals.length) {
+    area.innerHTML = '<div class="empty-goals">아직 등록된 목표가 없어요.<br>이루고 싶은 목표를 추가해보세요.</div>';
     return;
   }
 
-  list().push({name,time,done:false});
-  save();
-  render();
-  closeAdd();
+  data.goals.forEach(goal => {
+    const target = dateFromKey(goal.date);
+    const today = new Date();
+    today.setHours(12,0,0,0);
+    const diff = dayDiff(today,target);
+
+    let ddayText;
+    if (diff > 0) ddayText = `D-${diff}`;
+    else if (diff === 0) ddayText = "D-DAY";
+    else ddayText = `D+${Math.abs(diff)}`;
+
+    const card = document.createElement("div");
+    card.className = "goal-card";
+
+    const top = document.createElement("div");
+    top.className = "goal-top";
+
+    const name = document.createElement("div");
+    name.className = "goal-name";
+    name.textContent = goal.name;
+
+    const dday = document.createElement("div");
+    dday.className = "dday";
+    dday.textContent = ddayText;
+
+    top.append(name,dday);
+
+    const date = document.createElement("div");
+    date.className = "goal-date";
+    date.textContent = `목표 날짜 · ${goal.date.replaceAll("-",".")}`;
+
+    card.append(top,date);
+    area.append(card);
+  });
 }
 
-function toggleTask(i) {
-  list()[i].done = !list()[i].done;
-  save();
-  render();
-}
+function renderTasks() {
+  const key = dateKey(currentDate);
+  const tasks = getTasks(key);
+  const done = tasks.filter(t=>t.done).length;
+  const rate = tasks.length ? Math.round(done/tasks.length*100) : 0;
 
-function removeTask(i) {
-  if (confirm('이 할 일을 삭제할까요?')) {
-    list().splice(i,1);
-    save();
-    render();
+  document.getElementById("todayProgress").textContent = `${rate}%`;
+  document.getElementById("progressFill").style.width = `${rate}%`;
+
+  const area = document.getElementById("taskList");
+  area.innerHTML = "";
+
+  if (!tasks.length) {
+    area.innerHTML = '<div class="empty-tasks">아직 등록된 할 일이 없어요.<br>오늘의 작은 실천을 추가해보세요.</div>';
+    return;
   }
+
+  tasks.forEach((task,index) => {
+    const row = document.createElement("div");
+    row.className = "task" + (task.done ? " done" : "");
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.className = "task-check";
+    check.checked = !!task.done;
+    check.onchange = () => toggleTask(index);
+
+    const main = document.createElement("div");
+    main.className = "task-main";
+
+    const name = document.createElement("div");
+    name.className = "task-name";
+    name.textContent = task.name;
+
+    main.append(name);
+
+    if (task.goalId) {
+      const goal = data.goals.find(g=>g.id===task.goalId);
+      if (goal) {
+        const goalLabel = document.createElement("div");
+        goalLabel.className = "task-goal";
+        goalLabel.textContent = `↳ ${goal.name}`;
+        main.append(goalLabel);
+      }
+    }
+
+    const del = document.createElement("button");
+    del.className = "delete-task";
+    del.textContent = "×";
+    del.title = "할 일 삭제";
+    del.onclick = () => removeTask(index);
+
+    row.append(check,main,del);
+    area.append(row);
+  });
+}
+
+function shiftDate(amount) {
+  currentDate.setDate(currentDate.getDate()+amount);
+  render();
 }
 
 function goToday() {
-  currentDate = formatKey(new Date());
+  currentDate = new Date();
+  currentDate.setHours(12,0,0,0);
   render();
 }
 
-document.getElementById('taskName').addEventListener('keydown',e=>{
-  if (e.key === 'Enter') addTask();
-});
-
-document.getElementById('addModal').addEventListener('click',e=>{
-  if (e.target.id === 'addModal') closeAdd();
-});
-
-// 좌우 스와이프: 왼쪽으로 밀면 어제, 오른쪽으로 밀면 내일
-let startX = 0;
-let startY = 0;
-
-document.getElementById('app').addEventListener('touchstart',e=>{
-  startX = e.changedTouches[0].clientX;
-  startY = e.changedTouches[0].clientY;
-},{passive:true});
-
-document.getElementById('app').addEventListener('touchend',e=>{
-  const dx = e.changedTouches[0].clientX - startX;
-  const dy = e.changedTouches[0].clientY - startY;
-
-  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy)*1.3) {
-    shiftDate(dx < 0 ? 1 : -1);
-  }
-},{passive:true});
-
-// 백업
-function backup() {
-  const raw = localStorage.getItem(key);
-  if (!raw) {
-    alert('백업할 데이터가 없어요.');
-    return;
-  }
-  const area = document.createElement('textarea');
-  area.value = raw;
-  area.style.cssText =
-    'position:fixed;inset:15%;width:70%;height:60%;z-index:1000;background:white;color:black;';
-  document.body.appendChild(area);
-  area.select();
-  area.setSelectionRange(0,area.value.length);
-  const ok = document.execCommand('copy');
-  area.remove();
-  alert(ok ? '백업 데이터를 복사했어요!' : '복사에 실패했어요.');
+function toggleMenu() {
+  document.getElementById("actionMenu").classList.toggle("show");
 }
 
-// 복원
+function hideMenu() {
+  document.getElementById("actionMenu").classList.remove("show");
+}
+
+function openModal(id) {
+  hideMenu();
+  document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+function outsideClose(event,id) {
+  if (event.target.id === id) closeModal(id);
+}
+
+function openGoalModal() {
+  document.getElementById("goalName").value = "";
+  document.getElementById("goalDate").value = "";
+  openModal("goalOverlay");
+}
+
+function addGoal() {
+  const name = document.getElementById("goalName").value.trim();
+  const date = document.getElementById("goalDate").value;
+
+  if (!name) {
+    alert("목표를 입력해주세요.");
+    return;
+  }
+  if (!date) {
+    alert("목표 날짜를 설정해주세요.");
+    return;
+  }
+
+  data.goals.push({
+    id: "goal_" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
+    name,
+    date
+  });
+
+  saveData();
+  closeModal("goalOverlay");
+  render();
+}
+
+function openTaskModal() {
+  document.getElementById("taskName").value = "";
+  const select = document.getElementById("taskGoal");
+  select.innerHTML = '<option value="">목표 선택 안 함</option>';
+
+  data.goals.forEach(goal => {
+    const option = document.createElement("option");
+    option.value = goal.id;
+    option.textContent = goal.name;
+    select.append(option);
+  });
+
+  openModal("taskOverlay");
+}
+
+function addTask() {
+  const name = document.getElementById("taskName").value.trim();
+  const goalId = document.getElementById("taskGoal").value;
+
+  if (!name) {
+    alert("할 일을 입력해주세요.");
+    return;
+  }
+
+  const key = dateKey(currentDate);
+  data.tasks[key] ||= [];
+  data.tasks[key].push({
+    name,
+    done:false,
+    goalId:goalId || ""
+  });
+
+  saveData();
+  closeModal("taskOverlay");
+  render();
+}
+
+function toggleTask(index) {
+  const tasks = getTasks(dateKey(currentDate));
+  tasks[index].done = !tasks[index].done;
+  saveData();
+  renderTasks();
+}
+
+function removeTask(index) {
+  if (!confirm("이 할 일을 삭제할까요?")) return;
+  const tasks = getTasks(dateKey(currentDate));
+  tasks.splice(index,1);
+  saveData();
+  renderTasks();
+}
+
+function openReviewModal() {
+  hideMenu();
+
+  const key = dateKey(currentDate);
+  const yesterday = new Date(currentDate);
+  yesterday.setDate(yesterday.getDate()-1);
+  const yesterdayKey = dateKey(yesterday);
+
+  const tasks = getTasks(key);
+  const done = tasks.filter(t=>t.done).length;
+  const todayRate = getRate(key);
+  const yesterdayRate = getRate(yesterdayKey);
+
+  document.getElementById("reviewDate").textContent =
+    `${displayDate(currentDate)}의 기록`;
+
+  document.getElementById("reviewTodayRate").textContent =
+    todayRate === null ? "0%" : `${todayRate}%`;
+
+  document.getElementById("reviewTodayCount").textContent =
+    `${done}개 실천 · ${tasks.length}개 중`;
+
+  document.getElementById("reviewYesterdayRate").textContent =
+    yesterdayRate === null ? "-" : `${yesterdayRate}%`;
+
+  let comparison = "어제 기록이 없어요.";
+  if (todayRate !== null && yesterdayRate !== null) {
+    const diff = todayRate-yesterdayRate;
+    if (diff > 0) comparison = `어제보다 ${diff}%p 상승`;
+    else if (diff < 0) comparison = `어제보다 ${Math.abs(diff)}%p 하락`;
+    else comparison = "어제와 같은 실천율이에요.";
+  } else if (yesterdayRate !== null && todayRate === null) {
+    comparison = "오늘 등록된 할 일이 없어요.";
+  }
+  document.getElementById("reviewComparison").textContent = comparison;
+
+  const missedArea = document.getElementById("missedTasks");
+  missedArea.innerHTML = "";
+  const missed = tasks.filter(t=>!t.done);
+
+  if (!tasks.length) {
+    missedArea.innerHTML = '<div class="review-task">오늘 등록된 할 일이 없어요.</div>';
+  } else if (!missed.length) {
+    missedArea.innerHTML = '<div class="review-task">모든 할 일을 실천했어요. 멋져요!</div>';
+  } else {
+    missed.forEach(task => {
+      const item = document.createElement("div");
+      item.className = "review-task missed";
+      item.textContent = "○ " + task.name;
+      missedArea.append(item);
+    });
+  }
+
+  const saved = data.reviews[key];
+  document.getElementById("journalText").value =
+    typeof saved === "string" ? saved : (saved?.text || "");
+  document.getElementById("savedNote").textContent = "";
+
+  openModal("reviewOverlay");
+}
+
+function saveReview() {
+  const key = dateKey(currentDate);
+  const text = document.getElementById("journalText").value.trim();
+
+  data.reviews[key] = {
+    text,
+    updatedAt:new Date().toISOString()
+  };
+
+  saveData();
+  document.getElementById("savedNote").textContent = "오늘의 기록을 저장했어요.";
+}
+
+function backup() {
+  const raw = localStorage.getItem(STORAGE_KEY) || "{}";
+  const area = document.createElement("textarea");
+  area.value = raw;
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+
+  try {
+    document.execCommand("copy");
+    alert("백업 데이터가 복사되었어요. 메모장 등에 붙여넣어 보관해주세요.");
+  } catch(e) {
+    prompt("아래 데이터를 복사해서 보관해주세요.",raw);
+  }
+  area.remove();
+}
+
 function restore() {
-  const raw = prompt('백업 데이터를 붙여넣어 주세요.');
+  const raw = prompt("백업 데이터를 붙여넣어 주세요.");
   if (!raw) return;
 
   try {
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || !parsed.tasks) {
-      throw new Error('Invalid backup');
-    }
-    data = parsed;
-    if (!data.tasks) data.tasks = {};
-    save();
+    const restored = JSON.parse(raw);
+    if (!restored || typeof restored !== "object") throw new Error("invalid");
+
+    if (!confirm("현재 데이터를 백업 데이터로 복원할까요?")) return;
+
+    data = restored;
+    data.tasks ||= {};
+    data.memos ||= [];
+    data.reviews ||= {};
+    data.goals ||= [];
+
+    saveData();
     render();
-    alert('데이터 복원 성공!');
+    alert("데이터를 복원했어요.");
   } catch(e) {
-    alert('데이터 형식이 올바르지 않아요.');
+    alert("데이터 형식이 올바르지 않아요.");
   }
 }
 
+// 좌우 스와이프로 날짜 이동
+let startX = 0;
+let startY = 0;
+
+document.getElementById("app").addEventListener("touchstart",e=>{
+  startX = e.changedTouches[0].screenX;
+  startY = e.changedTouches[0].screenY;
+},{passive:true});
+
+document.getElementById("app").addEventListener("touchend",e=>{
+  const dx = e.changedTouches[0].screenX-startX;
+  const dy = e.changedTouches[0].screenY-startY;
+
+  if (Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.3) {
+    shiftDate(dx<0 ? 1 : -1);
+  }
+},{passive:true});
+
+document.addEventListener("click",e=>{
+  const menu = document.getElementById("actionMenu");
+  const fab = document.getElementById("fab");
+  if (!menu.contains(e.target) && !fab.contains(e.target)) hideMenu();
+});
+
 render();
 </script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error => console.error(error));
-  });
-}
-</script>
-
 </body>
 </html>

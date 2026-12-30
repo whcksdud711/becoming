@@ -1,0 +1,13 @@
+
+{
+  "id": "./",
+  "name": "BECOMING",
+  "short_name": "BECOMING",
+  "description": "Your Personal Growth System",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F3EE",
+  "theme_color": "#202C3B"
+}

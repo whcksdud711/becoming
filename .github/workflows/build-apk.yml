@@ -123,8 +123,7 @@ jobs:
                   webView.setWebViewClient(new WebViewClient());
                   webView.setWebChromeClient(new WebChromeClient());
 
-                  webView.loadUrl("https://whcksdud711.github.io/becoming/");
-              }
+                  webView.loadUrl("https://whcksdud711.github.io/becoming/?v=backup2");
 
               @Override
               public void onBackPressed() {

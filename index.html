@@ -64,9 +64,6 @@ header {
   color:var(--green);
   border-radius:50%;
   font-size:19px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
 }
 .settings-panel {
   display:none;
@@ -99,10 +96,27 @@ header {
   padding:30px 0 24px;
   touch-action:pan-y;
 }
+.date-picker-button {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  padding:3px 8px;
+  border-radius:8px;
+}
+.date-picker-button:active {
+  background:var(--green-light);
+}
 .date {
   font-size:27px;
   font-weight:700;
   letter-spacing:1px;
+}
+.calendar-icon {
+  font-size:16px;
+  color:var(--green);
 }
 .weekday {
   color:var(--muted);
@@ -126,15 +140,19 @@ header {
 }
 .timeline-item {
   display:grid;
-  grid-template-columns:88px 58px minmax(0,1fr) 42px;
+  grid-template-columns:88px 58px minmax(0,1fr);
   align-items:center;
   gap:3px;
   padding:5px 0;
   margin:0;
   min-height:0;
   border-bottom:1px solid #f0f0eb;
+  cursor:pointer;
 }
 .timeline-item:last-child { border-bottom:0; }
+.timeline-item:active {
+  background:#fafaf7;
+}
 .timeline-time {
   font-size:12px;
   font-weight:700;
@@ -156,31 +174,6 @@ header {
   min-width:0;
   overflow-wrap:anywhere;
   line-height:1.4;
-}
-.record-actions {
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  gap:1px;
-}
-.record-action {
-  width:20px;
-  height:24px;
-  border:0;
-  border-radius:5px;
-  background:transparent;
-  color:#92978e;
-  font-size:14px;
-  line-height:1;
-  padding:0;
-}
-.record-action:active {
-  background:var(--green-light);
-  color:var(--green);
-}
-.record-action.delete:active {
-  background:#f5e9e6;
-  color:var(--danger);
 }
 .empty-timeline {
   padding:12px 8px;
@@ -222,20 +215,26 @@ header {
 }
 .activity-editor {
   grid-column:1 / -1;
+  width:100%;
+  min-width:0;
   background:#f8f8f4;
   border:1px solid var(--line);
   border-radius:9px;
   padding:11px;
   margin:5px 0 7px;
+  cursor:default;
 }
 .editor-label {
   display:block;
   font-size:11px;
   color:var(--muted);
-  margin:8px 0 4px;
+  margin:9px 0 5px;
 }
 .editor-input {
+  display:block;
   width:100%;
+  max-width:100%;
+  min-width:0;
   border:1px solid var(--line);
   border-radius:8px;
   background:white;
@@ -245,11 +244,6 @@ header {
   outline:none;
 }
 .editor-input:focus { border-color:var(--green); }
-.editor-time-row {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-}
 .editor-actions {
   display:flex;
   gap:7px;
@@ -430,7 +424,7 @@ header {
 }
 @media(max-width:380px) {
   .timeline-item {
-    grid-template-columns:78px 48px minmax(0,1fr) 40px;
+    grid-template-columns:78px 48px minmax(0,1fr);
     gap:2px;
   }
   .timeline-time,.timeline-name { font-size:12px; }
@@ -461,7 +455,18 @@ header {
   </section>
 
   <section class="date-area">
-    <div class="date" id="dateText"></div>
+    <button class="date-picker-button" type="button" onclick="openCalendar()">
+      <span class="date" id="dateText"></span>
+      <span class="calendar-icon">▦</span>
+    </button>
+    <input
+      id="calendarInput"
+      type="date"
+      max=""
+      aria-label="날짜 선택"
+      style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"
+      onchange="selectCalendarDate(this.value)"
+    >
     <div class="weekday" id="weekdayText"></div>
   </section>
 
@@ -633,6 +638,8 @@ function render() {
   document.getElementById("weekdayText").textContent=
     ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"][currentDate.getDay()];
 
+  document.getElementById("calendarInput").max=todayKey();
+
   renderTimeline();
   renderReviewDisplay();
   renderBottom();
@@ -662,11 +669,15 @@ function renderTimeline() {
     }
 
     day.activities.forEach((activity,index)=>{
-      const endText=activity.end?formatTime(activity.end):"진행 중";
-      const range=`${formatTime(activity.start)} – ${endText}`;
-      const duration=activity.end
-        ? durationText(activity.end-activity.start)
-        : "진행 중";
+      const isActive=!activity.end;
+      const endText=isActive?"":formatTime(activity.end);
+      const range=isActive
+        ? `${formatTime(activity.start)}-`
+        : `${formatTime(activity.start)} – ${endText}`;
+
+      const duration=isActive
+        ? durationText(Date.now()-activity.start)
+        : durationText(activity.end-activity.start);
 
       addTimelineItem(area,range,duration,activity.name,index);
     });
@@ -696,29 +707,16 @@ function addTimelineItem(area,time,duration,name,activityIndex) {
   item.append(timeEl,durationEl,nameEl);
 
   if (activityIndex!==null) {
-    const actions=document.createElement("div");
-    actions.className="record-actions";
-
-    const edit=document.createElement("button");
-    edit.className="record-action";
-    edit.type="button";
-    edit.textContent="✎";
-    edit.title="행동 기록 수정";
-    edit.setAttribute("aria-label",name+" 기록 수정");
-    edit.onclick=()=>openActivityEditor(activityIndex);
-
-    const remove=document.createElement("button");
-    remove.className="record-action delete";
-    remove.type="button";
-    remove.textContent="×";
-    remove.title="행동 기록 삭제";
-    remove.setAttribute("aria-label",name+" 기록 삭제");
-    remove.onclick=()=>deleteActivityRecord(activityIndex);
-
-    actions.append(edit,remove);
-    item.append(actions);
-  } else {
-    item.append(document.createElement("div"));
+    item.setAttribute("role","button");
+    item.setAttribute("tabindex","0");
+    item.setAttribute("aria-label",name+" 행동 기록 수정");
+    item.onclick=()=>openActivityEditor(activityIndex);
+    item.onkeydown=e=>{
+      if (e.key==="Enter" || e.key===" ") {
+        e.preventDefault();
+        openActivityEditor(activityIndex);
+      }
+    };
   }
 
   area.append(item);
@@ -743,14 +741,18 @@ function openActivityEditor(index) {
   const day=data.days[key];
   if (!day || !day.activities[index]) return;
 
+  if (editingActivityIndex===index) return;
+
   editingActivityIndex=index;
   renderTimeline();
 
-  const item=document.querySelectorAll("#timeline .timeline-item")[index+(day.wakeAt?1:0)];
+  const itemIndex=index+(day.wakeAt?1:0);
+  const item=document.querySelectorAll("#timeline .timeline-item")[itemIndex];
   if (!item) return;
 
   const editor=document.createElement("div");
   editor.className="activity-editor";
+  editor.onclick=e=>e.stopPropagation();
 
   const activity=day.activities[index];
 
@@ -764,10 +766,6 @@ function openActivityEditor(index) {
   nameInput.value=activity.name || "";
   nameInput.maxLength=100;
 
-  const timeRow=document.createElement("div");
-  timeRow.className="editor-time-row";
-
-  const startWrap=document.createElement("div");
   const startLabel=document.createElement("label");
   startLabel.className="editor-label";
   startLabel.textContent="시작 시간";
@@ -778,7 +776,6 @@ function openActivityEditor(index) {
   startInput.id="editActivityStart";
   startInput.value=timestampToLocalInput(activity.start);
 
-  const endWrap=document.createElement("div");
   const endLabel=document.createElement("label");
   endLabel.className="editor-label";
   endLabel.textContent="종료 시간";
@@ -788,10 +785,6 @@ function openActivityEditor(index) {
   endInput.type="datetime-local";
   endInput.id="editActivityEnd";
   endInput.value=timestampToLocalInput(activity.end);
-
-  startWrap.append(startLabel,startInput);
-  endWrap.append(endLabel,endInput);
-  timeRow.append(startWrap,endWrap);
 
   const hint=document.createElement("div");
   hint.style.cssText="font-size:10px;color:var(--muted);margin-top:7px;";
@@ -816,7 +809,12 @@ function openActivityEditor(index) {
   save.onclick=saveActivityEdit;
 
   buttons.append(cancel,save);
-  editor.append(nameLabel,nameInput,timeRow,hint,buttons);
+  editor.append(
+    nameLabel,nameInput,
+    startLabel,startInput,
+    endLabel,endInput,
+    hint,buttons
+  );
   item.append(editor);
 
   nameInput.focus();
@@ -913,8 +911,6 @@ function renderSleepInfo(key) {
 
   const currentDateObj=new Date(data.days[key].wakeAt);
   currentDateObj.setDate(currentDateObj.getDate()-1);
-  const previousDateObj=new Date(currentDateObj);
-  previousDateObj.setDate(previousDateObj.getDate()-1);
 
   const previousMs=validSleepDuration(keyOf(currentDateObj));
 
@@ -1203,6 +1199,39 @@ function goToday() {
     currentDate.setHours(12,0,0,0);
   }
 
+  editingActivityIndex=null;
+  render();
+}
+
+function openCalendar() {
+  const input=document.getElementById("calendarInput");
+  input.value=keyOf(currentDate);
+  input.max=todayKey();
+
+  if (typeof input.showPicker==="function") {
+    try {
+      input.showPicker();
+      return;
+    } catch(e) {}
+  }
+
+  input.click();
+}
+
+function selectCalendarDate(value) {
+  if (!value) return;
+
+  const selected=new Date(value+"T12:00:00");
+  const today=new Date();
+  today.setHours(12,0,0,0);
+
+  if (selected>today) {
+    alert("아직 오지 않은 날짜는 선택할 수 없어요.");
+    return;
+  }
+
+  currentDate=selected;
+  editingActivityIndex=null;
   render();
 }
 
@@ -1255,6 +1284,29 @@ function restore() {
     alert("데이터 형식이 올바르지 않아요.");
   }
 }
+
+// 진행 중인 행동의 소요 시간을 1초마다 갱신
+setInterval(()=>{
+  const active=getActiveSession();
+  if (!active) return;
+  if (keyOf(currentDate)!==active.key) return;
+
+  const timeline=document.getElementById("timeline");
+  const items=timeline.querySelectorAll(".timeline-item");
+  const activityIndex=active.day.activities.findIndex(a=>!a.end);
+
+  if (activityIndex<0) return;
+
+  const itemIndex=activityIndex+(active.day.wakeAt?1:0);
+  const item=items[itemIndex];
+  if (!item) return;
+
+  const duration=item.querySelector(".timeline-duration");
+  if (!duration) return;
+
+  const activity=active.day.activities[activityIndex];
+  duration.textContent=durationText(Date.now()-activity.start);
+},1000);
 
 // 좌우 스와이프
 let startX=0;

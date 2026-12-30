@@ -239,42 +239,21 @@ header {
 .modal-description {
   color:var(--muted);
   font-size:12px;
-  margin-bottom:18px;
+  margin-bottom:14px;
 }
 .action-list {
   display:flex;
   flex-direction:column;
-  gap:8px;
+  gap:5px;
 }
 .action-row {
   display:flex;
   align-items:center;
-  gap:5px;
+  gap:4px;
   background:white;
   border:1px solid var(--line);
-  border-radius:12px;
-  padding:5px;
-}
-.action-order {
-  display:flex;
-  flex-direction:column;
-  gap:3px;
-  flex-shrink:0;
-}
-.order-btn {
-  width:34px;
-  height:23px;
-  border:0;
-  border-radius:6px;
-  background:#f0f2ed;
-  color:var(--green);
-  font-size:13px;
-  font-weight:700;
-  padding:0;
-}
-.order-btn:disabled {
-  opacity:.2;
-  cursor:default;
+  border-radius:10px;
+  padding:2px 5px;
 }
 .action-choice {
   flex:1;
@@ -282,32 +261,34 @@ header {
   border:0;
   background:transparent;
   color:var(--text);
-  border-radius:9px;
-  padding:11px 5px;
+  border-radius:8px;
+  padding:9px 7px;
   text-align:left;
-  font-size:14px;
+  font-size:13px;
+  line-height:1.3;
 }
 .action-choice:active {
   background:var(--green-light);
 }
 .delete-action {
-  width:34px;
-  height:40px;
+  width:28px;
+  height:30px;
   flex-shrink:0;
   border:0;
-  border-radius:9px;
+  border-radius:8px;
   background:transparent;
   color:#a2a69f;
-  font-size:19px;
+  font-size:17px;
+  padding:0;
 }
 .add-action {
   border:1px dashed #b9c2b9;
   background:transparent;
   color:var(--green);
   border-radius:13px;
-  padding:15px 10px;
+  padding:12px 10px;
   width:100%;
-  margin-top:12px;
+  margin-top:10px;
   font-size:13px;
 }
 .field-label {
@@ -397,8 +378,7 @@ header {
       <button class="close-btn" onclick="closeModal('actionOverlay')">×</button>
     </div>
     <div class="modal-description">
-      행동을 선택하면 이전 행동이 자동으로 종료돼요.<br>
-      ▲ ▼ 버튼으로 행동 순서를 조정할 수 있어요.
+      행동을 선택하면 이전 행동이 자동으로 종료돼요.
     </div>
     <div class="action-list" id="actionList"></div>
     <button class="add-action" onclick="openCustomAction()">＋ 새로운 행동 추가</button>
@@ -466,10 +446,6 @@ function getDay(key) {
   return data.days[key];
 }
 
-/*
-  취침을 누르기 전까지 진행 중인 하루를 찾습니다.
-  날짜가 바뀌어도 wakeAt이 기록된 날짜를 계속 사용합니다.
-*/
 function getActiveSession() {
   let result=null;
 
@@ -478,10 +454,7 @@ function getActiveSession() {
 
     if (!day || !day.wakeAt || day.sleepAt) return;
 
-    if (
-      !result ||
-      day.wakeAt>result.day.wakeAt
-    ) {
+    if (!result || day.wakeAt>result.day.wakeAt) {
       result={key,day};
     }
   });
@@ -595,10 +568,6 @@ function addTimelineItem(area,time,duration,name,activityIndex) {
   area.append(item);
 }
 
-/*
-  삭제한 행동의 시간은 앞선 행동에 합쳐요.
-  앞선 행동이 없다면 다음 행동이 그 시간을 이어받아요.
-*/
 function deleteActivityRecord(index) {
   const key=keyOf(currentDate);
   const day=data.days[key];
@@ -687,7 +656,6 @@ function renderBottom() {
     return;
   }
 
-  // 기상한 날짜가 어제여도 취침 전이면 그 기록을 계속 이어갑니다.
   if (active) {
     button.textContent="다른 행동 선택";
     button.className="main-btn secondary";
@@ -697,7 +665,6 @@ function renderBottom() {
     return;
   }
 
-  // 오늘 이미 기상과 취침을 모두 마친 경우
   if (today && today.wakeAt && today.sleepAt) {
     button.textContent="오늘의 기록 완료";
     button.disabled=true;
@@ -721,7 +688,6 @@ function mainAction() {
 
   const day=getDay(todayKey());
 
-  // 오늘 기록을 이미 마친 경우 중복 기상을 막습니다.
   if (day.wakeAt && day.sleepAt) return;
 
   day.wakeAt=Date.now();
@@ -738,27 +704,6 @@ function openActionPicker() {
     const row=document.createElement("div");
     row.className="action-row";
 
-    const order=document.createElement("div");
-    order.className="action-order";
-
-    const up=document.createElement("button");
-    up.className="order-btn";
-    up.type="button";
-    up.textContent="▲";
-    up.title="위로 이동";
-    up.disabled=index===0;
-    up.onclick=()=>moveAction(index,-1);
-
-    const down=document.createElement("button");
-    down.className="order-btn";
-    down.type="button";
-    down.textContent="▼";
-    down.title="아래로 이동";
-    down.disabled=index===data.actionCatalog.length-1;
-    down.onclick=()=>moveAction(index,1);
-
-    order.append(up,down);
-
     const choose=document.createElement("button");
     choose.className="action-choice";
     choose.type="button";
@@ -772,24 +717,11 @@ function openActionPicker() {
     remove.title="행동 목록에서 삭제";
     remove.onclick=()=>deleteAction(index);
 
-    row.append(order,choose,remove);
+    row.append(choose,remove);
     list.append(row);
   });
 
   openModal("actionOverlay");
-}
-
-function moveAction(index,direction) {
-  const catalog=data.actionCatalog;
-  const newIndex=index+direction;
-
-  if (newIndex<0 || newIndex>=catalog.length) return;
-
-  [catalog[index],catalog[newIndex]]=
-    [catalog[newIndex],catalog[index]];
-
-  saveData();
-  openActionPicker();
 }
 
 function deleteAction(index) {
@@ -803,7 +735,6 @@ function deleteAction(index) {
 }
 
 function chooseAction(name) {
-  // 날짜가 바뀌었어도 진행 중인 기상 기록에 행동을 추가합니다.
   const active=getActiveSession();
 
   if (!active) {
@@ -854,7 +785,6 @@ function saveCustomAction() {
 }
 
 function goToSleep() {
-  // 취침도 오늘 날짜가 아닌 기상 날짜에 저장합니다.
   const active=getActiveSession();
 
   if (!active) {
@@ -982,7 +912,6 @@ document.getElementById("app").addEventListener("touchend",e=>{
     const today=new Date();
     today.setHours(12,0,0,0);
 
-    // 오늘보다 미래 날짜로는 이동하지 않습니다.
     if (nextDate>today) {
       currentDate=today;
     } else {

@@ -110,6 +110,14 @@ header { display:flex; justify-content:space-between; align-items:center; }
   padding:16px; font-size:13px; line-height:1.8; white-space:pre-wrap;
   overflow-wrap:anywhere; margin-top:17px;
 }
+.ai-review-card {
+  background:white; border:1px solid #dce5dc; border-radius:12px;
+  padding:15px; margin-top:10px; font-size:13px; line-height:1.8;
+  white-space:pre-wrap; overflow-wrap:anywhere;
+}
+.ai-review-heading {
+  color:var(--green); font-size:13px; font-weight:800; margin-bottom:8px;
+}
 .bottom-bar {
   position:fixed; bottom:0; left:0; right:0; z-index:10;
   padding:15px 20px calc(15px + env(safe-area-inset-bottom));
@@ -153,10 +161,21 @@ header { display:flex; justify-content:space-between; align-items:center; }
 .review-save { border:0; background:var(--green); color:white; }
 .review-cancel { border:1px solid #dce5dc; background:#f9fbf8; color:var(--muted); }
 .review-ai { border:1px solid var(--green); background:white; color:var(--green); }
+.review-ai:disabled { opacity:.5; cursor:wait; }
 .review-btn {
   width:100%; margin-top:9px; border:1px solid var(--green);
   border-radius:12px; background:var(--green-light); color:var(--green);
   padding:13px; font-size:14px; font-weight:750;
+}
+.ai-status {
+  font-size:12px; color:var(--muted); line-height:1.6;
+  margin-top:10px; white-space:pre-wrap;
+}
+.ai-result {
+  display:none; background:#fff; border:1px solid #dce5dc;
+  border-radius:10px; padding:13px; margin-top:12px;
+  font-size:13px; line-height:1.8; white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 .bottom-note { text-align:center; color:var(--muted); font-size:10px; margin-top:8px; }
 @media(max-width:380px) {
@@ -208,6 +227,10 @@ header { display:flex; justify-content:space-between; align-items:center; }
 
   <section id="reviewSection" style="display:none">
     <div class="review-card" id="reviewDisplay"></div>
+    <div class="ai-review-card" id="savedAIReview" style="display:none">
+      <div class="ai-review-heading">✦ AI 하루 분석</div>
+      <div id="savedAIReviewText"></div>
+    </div>
   </section>
 </div>
 
@@ -228,11 +251,16 @@ header { display:flex; justify-content:space-between; align-items:center; }
         <div class="review-question">오늘 하루는 어땠나요?</div>
         <textarea class="review-textarea" id="reviewTextarea"
           placeholder="오늘 있었던 일, 느꼈던 감정, 기억하고 싶은 순간을 자유롭게 적어보세요."></textarea>
+
         <div class="review-actions">
           <button class="review-cancel" type="button" onclick="closeReview()">취소</button>
-          <button class="review-ai" type="button" onclick="copyAIReviewPrompt()">AI 리뷰용 내용 복사</button>
+          <button class="review-ai" id="aiReviewButton" type="button" onclick="requestAIReview()">✦ AI 리뷰 받기</button>
+          <button class="review-ai" type="button" onclick="copyAIReviewPrompt()">내용 복사</button>
           <button class="review-save" type="button" onclick="finishReviewAndSleep()">취침</button>
         </div>
+
+        <div class="ai-status" id="aiStatus"></div>
+        <div class="ai-result" id="aiResult"></div>
       </div>
     </div>
 
@@ -242,6 +270,7 @@ header { display:flex; justify-content:space-between; align-items:center; }
 
 <script>
 const STORAGE_KEY = "becoming_v01_data";
+const AI_WORKER_URL = "https://becoming-ai.whcksdud711.workers.dev/";
 
 let data = {};
 try {
@@ -258,6 +287,7 @@ data.actionCatalog ||= [];
 let currentDate = new Date();
 currentDate.setHours(12,0,0,0);
 let editingActivityIndex = null;
+let aiRequesting = false;
 
 function saveData() {
   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
@@ -537,13 +567,25 @@ function deleteActivity(index) {
 function renderReviewDisplay() {
   const section=document.getElementById("reviewSection");
   const display=document.getElementById("reviewDisplay");
+  const aiCard=document.getElementById("savedAIReview");
+  const aiText=document.getElementById("savedAIReviewText");
   const day=data.days[keyOf(currentDate)];
+
   if (day && day.reviewCompleted && day.reviewText) {
     section.style.display="block";
     display.textContent=day.reviewText;
+    if (day.aiReview) {
+      aiCard.style.display="block";
+      aiText.textContent=day.aiReview;
+    } else {
+      aiCard.style.display="none";
+      aiText.textContent="";
+    }
   } else {
     section.style.display="none";
     display.textContent="";
+    aiCard.style.display="none";
+    aiText.textContent="";
   }
 }
 function renderBottom() {
@@ -665,7 +707,6 @@ function openReview() {
     reviewIndex=day.activities.length;
     day.activities.push({name:"하루 돌아보기",start:now,end:null});
 
-    // 취소 시 이전 행동을 복구하기 위한 정보
     day.reviewCancelState={
       reviewIndex,
       previousIndex,
@@ -676,6 +717,9 @@ function openReview() {
   document.getElementById("reviewTextarea").value=day.reviewText || "";
   document.getElementById("reviewButton").style.display="none";
   document.getElementById("reviewEditor").style.display="block";
+
+  showAIResult(day.aiReview || "");
+  setAIStatus("");
   saveData();
   renderTimeline();
   document.getElementById("reviewTextarea").focus();
@@ -697,7 +741,6 @@ function closeReview() {
     delete day.reviewCancelState;
   }
 
-  // 취소한 작성 내용은 폐기
   day.reviewText="";
   day.reviewCompleted=false;
   delete day.reviewedAt;
@@ -731,45 +774,64 @@ function finishReviewAndSleep() {
   );
   if (reviewActivity) reviewActivity.end=now;
 
-  // 취침 시각은 별도 기록하지 않고 하루 완료 상태만 저장
   day.dayCompleted=true;
   delete day.reviewCancelState;
 
   saveData();
   render();
 }
-function copyAIReviewPrompt() {
-  const active=getActiveSession();
-  if (!active) return;
-  const day=active.day;
-  const activities=day.activities.map(a=>{
-    const end=a.end?formatTime(a.end):"진행 중";
-    const duration=a.end?durationText(a.end-a.start):durationText(Date.now()-a.start);
-    return `${formatTime(a.start)}-${end} | ${a.name} | ${duration}`;
-  }).join("\n");
+
+/* AI 리뷰 기능 */
+function buildAIReviewPrompt(day) {
+  const activities=day.activities
+    .filter(a=>a.name!=="하루 돌아보기")
+    .map(a=>{
+      const end=a.end?formatTime(a.end):"진행 중";
+      const duration=a.end
+        ?durationText(a.end-a.start)
+        :durationText(Date.now()-a.start);
+      return `${formatTime(a.start)}-${end} | ${a.name} | ${duration}`;
+    }).join("\n");
 
   const previousKey=previousDateKey(new Date(day.wakeAt));
   const previous=data.days[previousKey];
+
   const previousActivities=previous && previous.activities
-    ? previous.activities.map(a=>{
+    ?previous.activities.map(a=>{
         const end=a.end?formatTime(a.end):"진행 중";
-        const duration=a.end?durationText(a.end-a.start):durationText(Date.now()-a.start);
+        const duration=a.end
+          ?durationText(a.end-a.start)
+          :durationText(Date.now()-a.start);
         return `${formatTime(a.start)}-${end} | ${a.name} | ${duration}`;
       }).join("\n")
-    : "어제 기록 없음";
+    :"어제 기록 없음";
 
-  const prompt=`너는 나의 생활 패턴을 분석하는 객관적이고 따뜻한 코치야.
+  return `너는 BECOMING의 생활 패턴을 분석하는 객관적이고 따뜻한 코치야.
 
-아래 오늘과 어제의 행동 기록을 비교해서 하루 리뷰를 작성해줘.
+오늘과 어제의 행동 기록을 비교해서 하루 리뷰를 작성해줘.
 
-반드시 다음 순서로 분석해줘.
-1. 오늘 잘한 점: 구체적인 행동과 시간 사용을 근거로 설명
-2. 오늘 아쉬운 점: 비난하지 말고 개선할 부분을 구체적으로 설명
-3. 어제와 비교: 달라진 행동 패턴과 시간 사용을 비교
-4. 내일을 위한 제안: 실천 가능한 작은 행동 2~3개
+반드시 다음 순서로 작성해줘.
 
-기록에 없는 사실은 추측하지 말고, 비교할 자료가 없으면 없다고 말해줘.
-수면 기록이 있으면 수면 시간도 비교해줘.
+1. 오늘 잘한 점
+구체적인 행동과 시간 사용을 근거로 설명해줘.
+
+2. 오늘 아쉬운 점
+비난하지 말고 개선할 부분을 솔직하게 설명해줘.
+
+3. 어제와 비교
+달라진 행동 패턴과 시간 사용을 비교해줘.
+비교할 자료가 부족하면 부족하다고 말해줘.
+
+4. 내일을 위한 제안
+실천 가능한 작은 행동 2~3개를 제안해줘.
+
+중요한 원칙:
+- 기록에 없는 사실은 추측하지 마.
+- 기록이 없다는 이유로 실제 활동도 없었다고 단정하지 마.
+- 활동 시간이 짧다고 무조건 나쁜 것으로 판단하지 마.
+- 수면 기록이 있으면 수면 시간도 살펴봐.
+- 사용자를 비난하거나 과도하게 칭찬하지 마.
+- 구체적이고 현실적인 조언을 해줘.
 
 [오늘 날짜]
 ${keyOf(new Date(day.wakeAt))}
@@ -781,9 +843,87 @@ ${activities || "기록 없음"}
 ${previousActivities}
 
 [내가 작성한 하루 돌아보기]
-${document.getElementById("reviewTextarea").value.trim() || "작성 내용 없음"}
+${document.getElementById("reviewTextarea").value.trim() || day.reviewText || "작성 내용 없음"}
 
-분석은 한국어로, 구체적이고 솔직하게 작성해줘.`;
+한국어로 작성하고, 네 가지 항목을 명확하게 구분해줘.`;
+}
+function setAIStatus(message) {
+  document.getElementById("aiStatus").textContent=message;
+}
+function showAIResult(text) {
+  const result=document.getElementById("aiResult");
+  result.textContent=text;
+  result.style.display=text?"block":"none";
+}
+async function requestAIReview() {
+  if (aiRequesting) return;
+
+  const active=getActiveSession();
+  if (!active) {
+    alert("진행 중인 하루 기록이 없어요.");
+    return;
+  }
+
+  const day=active.day;
+  const prompt=buildAIReviewPrompt(day);
+  const button=document.getElementById("aiReviewButton");
+
+  aiRequesting=true;
+  button.disabled=true;
+  button.textContent="분석 중...";
+  setAIStatus("오늘의 활동을 분석하고 있어요.\n잠시만 기다려 주세요.");
+  showAIResult("");
+
+  try {
+    const response=await fetch(AI_WORKER_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({prompt})
+    });
+
+    let result;
+    try {
+      result=await response.json();
+    } catch(e) {
+      throw new Error("서버 응답을 읽지 못했어요.");
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        result.detail || result.error || "AI 요청에 실패했어요."
+      );
+    }
+
+    if (!result.review || typeof result.review!=="string") {
+      throw new Error("AI 분석 결과가 비어 있어요.");
+    }
+
+    day.aiReview=result.review;
+    day.aiReviewAt=Date.now();
+    saveData();
+
+    showAIResult(result.review);
+    setAIStatus("분석이 완료됐어요. 결과는 자동으로 저장됩니다.");
+  } catch(error) {
+    console.error("AI review error:",error);
+    setAIStatus(
+      "AI 분석에 실패했어요.\n" +
+      (error.message || "잠시 후 다시 시도해 주세요.")
+    );
+  } finally {
+    aiRequesting=false;
+    button.disabled=false;
+    button.textContent="✦ AI 리뷰 받기";
+  }
+}
+
+/* 기존 AI 리뷰 내용 복사 기능 */
+function copyAIReviewPrompt() {
+  const active=getActiveSession();
+  if (!active) return;
+  const prompt=buildAIReviewPrompt(active.day);
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(prompt).then(()=>{

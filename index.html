@@ -48,14 +48,6 @@ header {
   align-items:center;
   gap:7px;
 }
-.small-btn {
-  border:1px solid var(--line);
-  background:transparent;
-  color:var(--green);
-  padding:8px 13px;
-  border-radius:20px;
-  font-size:12px;
-}
 .settings-btn {
   width:35px;
   height:35px;
@@ -129,11 +121,13 @@ header {
   margin-left:3px;
 }
 .clock {
-  color:var(--muted);
-  font-size:13px;
-  margin-top:7px;
+  color:#252923;
+  font-size:16px;
+  font-weight:600;
+  margin-top:15px;
   font-variant-numeric:tabular-nums;
-  letter-spacing:.5px;
+  letter-spacing:.7px;
+  text-align:center;
 }
 .timeline-card {
   background:var(--card);
@@ -193,6 +187,7 @@ header {
   color:var(--muted);
   text-align:right;
   line-height:1.5;
+  white-space:pre-line;
   flex:1;
   min-width:0;
 }
@@ -258,14 +253,15 @@ header {
   color:var(--muted);
 }
 .review-card {
-  background:var(--card);
-  border:1px solid var(--line);
+  background:#e9eee8;
+  border:1px solid #dce5dc;
   border-radius:12px;
-  padding:15px;
+  padding:16px;
   font-size:13px;
   line-height:1.8;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
+  margin-top:17px;
 }
 .bottom-bar {
   position:fixed;
@@ -329,8 +325,8 @@ header {
   white-space:nowrap;
 }
 .review-editor {
-  background:white;
-  border:1px solid var(--line);
+  background:#e9eee8;
+  border:1px solid #dce5dc;
   border-radius:13px;
   padding:14px;
   margin-top:10px;
@@ -346,9 +342,9 @@ header {
   width:100%;
   min-height:135px;
   resize:vertical;
-  border:1px solid var(--line);
+  border:1px solid #dce5dc;
   border-radius:10px;
-  background:#fcfcfa;
+  background:#f9fbf8;
   color:var(--text);
   padding:12px;
   font-size:14px;
@@ -374,8 +370,8 @@ header {
   color:white;
 }
 .review-cancel {
-  border:1px solid var(--line);
-  background:white;
+  border:1px solid #dce5dc;
+  background:#f9fbf8;
   color:var(--muted);
 }
 .review-btn {
@@ -414,7 +410,6 @@ header {
   <header>
     <div class="brand">BECOMING</div>
     <div class="header-actions">
-      <button class="small-btn" onclick="goToday()">오늘로</button>
       <button class="settings-btn" onclick="toggleSettings()" aria-label="설정">⚙</button>
     </div>
   </header>
@@ -442,17 +437,16 @@ header {
       style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"
       onchange="selectCalendarDate(this.value)"
     >
-    <div class="clock" id="clockText">00:00:00</div>
   </section>
 
   <section>
     <div class="timeline-card">
       <div class="timeline" id="timeline"></div>
     </div>
+    <div class="clock" id="clockText">00:00:00</div>
   </section>
 
   <section id="reviewSection" style="display:none">
-    <div class="section-title">하루 돌아보기</div>
     <div class="review-card" id="reviewDisplay"></div>
   </section>
 </div>
@@ -485,12 +479,12 @@ header {
         ></textarea>
         <div class="review-actions">
           <button class="review-cancel" type="button" onclick="closeReview()">닫기</button>
-          <button class="review-save" type="button" onclick="saveReview()">돌아보기 완료</button>
+          <button class="review-save" type="button" onclick="finishReviewAndSleep()">취침</button>
         </div>
       </div>
 
       <button class="main-btn secondary" id="sleepButton"
-        style="margin-top:8px;display:none" onclick="goToSleep()">취침</button>
+        style="margin-top:8px;display:none" onclick="finishReviewAndSleep()">취침</button>
     </div>
 
     <div class="bottom-note" id="bottomNote">
@@ -646,10 +640,7 @@ function renderTimeline() {
     empty.textContent="아직 기록이 없어요.\n기상 버튼을 눌러 하루를 시작해 보세요.";
     area.append(empty);
   } else {
-    if (day.wakeAt) {
-      addTimelineItem(area,formatTime(day.wakeAt),"","기상",null);
-    }
-
+    // 기상 시각은 화면에 별도 행동 기록으로 표시하지 않음
     day.activities.forEach((activity,index)=>{
       const isActive=!activity.end;
       const endText=isActive?"":formatTime(activity.end);
@@ -680,7 +671,9 @@ function getSleepComparison(key,activity) {
   const beforeKey=previousDateKey(new Date(day.wakeAt));
   const before=data.days[beforeKey];
 
-  if (!before || !before.wakeAt) return null;
+  if (!before || !before.wakeAt) {
+    return "이전 수면 기록이 없어요.";
+  }
 
   const previousMs=previousSleepDuration(beforeKey);
   const currentMs=activity.end-activity.start;
@@ -772,8 +765,7 @@ function openActivityEditor(index) {
   editingActivityIndex=index;
   renderTimeline();
 
-  const itemIndex=index+(day.wakeAt?1:0);
-  const item=document.querySelectorAll("#timeline .timeline-item")[itemIndex];
+  const item=document.querySelectorAll("#timeline .timeline-item")[index];
   if (!item) return;
 
   const editor=document.createElement("div");
@@ -917,6 +909,7 @@ function renderBottom() {
   controls.style.display="none";
   reviewEditor.style.display="none";
   sleepButton.style.display="none";
+  reviewButton.style.display="block";
 
   if (active) {
     const isSessionDate=selectedKey===active.key;
@@ -925,17 +918,19 @@ function renderBottom() {
       button.style.display="none";
       controls.style.display="block";
 
-      const completed=active.day.reviewCompleted===true;
-      reviewButton.style.display="block";
-      reviewButton.textContent=completed
-        ? "하루 돌아보기 수정"
-        : "하루 돌아보기";
+      const reviewActivity=active.day.activities.find(
+        a=>a.name==="하루 돌아보기" && !a.end
+      );
 
-      if (completed) {
-        sleepButton.style.display="block";
-        note.textContent="오늘 하루를 돌아봤어요. 이제 편안하게 마무리해 보세요.";
+      if (reviewActivity) {
+        reviewButton.style.display="none";
+        reviewEditor.style.display="block";
+        document.getElementById("reviewTextarea").value=active.day.reviewText || "";
+        note.textContent="오늘 하루를 돌아보고 취침해 보세요.";
       } else {
-        note.textContent="취침하기 전에 하루 돌아보기를 완료해 주세요.";
+        reviewButton.style.display="block";
+        reviewButton.textContent="하루 돌아보기";
+        note.textContent="취침하기 전에 하루 돌아보기를 진행해 주세요.";
       }
       return;
     }
@@ -1048,21 +1043,44 @@ function openReview() {
   const active=getActiveSession();
   if (!active) return;
 
-  const editor=document.getElementById("reviewEditor");
-  const textarea=document.getElementById("reviewTextarea");
+  const day=active.day;
+  const existing=day.activities.find(
+    a=>a.name==="하루 돌아보기" && !a.end
+  );
 
-  textarea.value=active.day.reviewText || "";
-  editor.style.display="block";
+  if (!existing) {
+    const now=Date.now();
+
+    // 진행 중인 행동을 종료
+    const currentActivity=day.activities.find(a=>!a.end);
+    if (currentActivity) currentActivity.end=now;
+
+    // 하루 돌아보기 행동 시작
+    day.activities.push({
+      name:"하루 돌아보기",
+      start:now,
+      end:null
+    });
+  }
+
+  document.getElementById("reviewTextarea").value=day.reviewText || "";
   document.getElementById("reviewButton").style.display="none";
-  textarea.focus();
+  document.getElementById("reviewEditor").style.display="block";
+
+  saveData();
+  renderTimeline();
+  document.getElementById("reviewTextarea").focus();
 }
 
 function closeReview() {
   document.getElementById("reviewEditor").style.display="none";
-  document.getElementById("reviewButton").style.display="block";
+
+  const button=document.getElementById("reviewButton");
+  button.style.display="block";
+  button.textContent="하루 돌아보기 계속하기";
 }
 
-function saveReview() {
+function finishReviewAndSleep() {
   const active=getActiveSession();
   if (!active) return;
 
@@ -1075,36 +1093,23 @@ function saveReview() {
     return;
   }
 
-  active.day.reviewText=reviewText;
-  active.day.reviewCompleted=true;
-  active.day.reviewedAt=Date.now();
-
-  saveData();
-  render();
-  alert("오늘 하루 돌아보기를 저장했어요.");
-}
-
-function goToSleep() {
-  const active=getActiveSession();
-
-  if (!active) {
-    alert("진행 중인 하루 기록이 없어요.");
-    render();
-    return;
-  }
-
-  if (!active.day.reviewCompleted || !active.day.reviewText) {
-    alert("취침하기 전에 하루 돌아보기를 먼저 완료해 주세요.");
-    return;
-  }
-
-  if (!confirm("오늘 하루를 마무리하고 취침할까요?")) return;
+  if (!confirm("하루 돌아보기를 마치고 취침할까요?")) return;
 
   const day=active.day;
   const now=Date.now();
 
-  const currentActivity=day.activities.find(a=>!a.end);
-  if (currentActivity) currentActivity.end=now;
+  day.reviewText=reviewText;
+  day.reviewCompleted=true;
+  day.reviewedAt=now;
+
+  // 하루 돌아보기 행동 종료
+  const reviewActivity=day.activities.find(
+    a=>a.name==="하루 돌아보기" && !a.end
+  );
+
+  if (reviewActivity) {
+    reviewActivity.end=now;
+  }
 
   day.sleepAt=now;
 
@@ -1135,21 +1140,6 @@ function resetToday() {
   render();
   document.getElementById("settingsPanel").style.display="none";
   alert("행동 기록을 초기화했어요.");
-}
-
-function goToday() {
-  const active=getActiveSession();
-
-  if (active) {
-    currentDate=new Date(active.day.wakeAt);
-    currentDate.setHours(12,0,0,0);
-  } else {
-    currentDate=new Date();
-    currentDate.setHours(12,0,0,0);
-  }
-
-  editingActivityIndex=null;
-  render();
 }
 
 function openCalendar() {
@@ -1245,8 +1235,7 @@ setInterval(()=>{
   const activityIndex=active.day.activities.findIndex(a=>!a.end);
   if (activityIndex<0) return;
 
-  const itemIndex=activityIndex+(active.day.wakeAt?1:0);
-  const item=items[itemIndex];
+  const item=items[activityIndex];
   if (!item) return;
 
   const duration=item.querySelector(".timeline-duration");

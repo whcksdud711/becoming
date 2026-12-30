@@ -24,13 +24,13 @@ body {
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
 }
-button,input { font:inherit; }
+button,input,textarea { font:inherit; }
 button { cursor:pointer; }
 #app {
   max-width:560px;
   min-height:100vh;
   margin:auto;
-  padding:22px 20px 175px;
+  padding:22px 20px 220px;
 }
 header {
   display:flex;
@@ -152,6 +152,19 @@ header {
   font-weight:750;
   margin-top:2px;
 }
+.review-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  font-size:13px;
+  line-height:1.8;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.review-empty {
+  color:var(--muted);
+}
 .bottom-bar {
   position:fixed;
   bottom:0;
@@ -218,6 +231,72 @@ header {
 .record-btn:disabled {
   opacity:.4;
 }
+.review-editor {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  margin-top:10px;
+}
+.review-question {
+  font-size:15px;
+  font-weight:750;
+  margin-bottom:11px;
+  color:var(--green);
+}
+.review-textarea {
+  display:block;
+  width:100%;
+  min-height:135px;
+  resize:vertical;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fcfcfa;
+  color:var(--text);
+  padding:12px;
+  font-size:14px;
+  line-height:1.7;
+  outline:none;
+}
+.review-textarea:focus {
+  border-color:var(--green);
+}
+.review-actions {
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+.review-actions button {
+  flex:1;
+  border-radius:10px;
+  padding:11px;
+  font-size:13px;
+  font-weight:700;
+}
+.review-save {
+  border:0;
+  background:var(--green);
+  color:white;
+}
+.review-cancel {
+  border:1px solid var(--line);
+  background:white;
+  color:var(--muted);
+}
+.review-btn {
+  width:100%;
+  margin-top:9px;
+  border:1px solid var(--green);
+  border-radius:12px;
+  background:var(--green-light);
+  color:var(--green);
+  padding:13px;
+  font-size:14px;
+  font-weight:750;
+}
+.sleep-locked {
+  opacity:.45;
+}
 .bottom-note {
   text-align:center;
   color:var(--muted);
@@ -275,6 +354,11 @@ header {
     </div>
   </section>
 
+  <section id="reviewSection" style="display:none">
+    <div class="section-title">하루 돌아보기</div>
+    <div class="review-card" id="reviewDisplay"></div>
+  </section>
+
   <div class="bottom-tools">
     <button class="tool-btn" onclick="backup()">백업</button>
     <button class="tool-btn" onclick="restore()">복원</button>
@@ -298,8 +382,24 @@ header {
         <button class="record-btn" type="submit">기록</button>
       </form>
 
+      <button class="review-btn" id="reviewButton"
+        onclick="openReview()">하루 돌아보기</button>
+
+      <div class="review-editor" id="reviewEditor" style="display:none">
+        <div class="review-question">오늘 하루는 어땠나요?</div>
+        <textarea
+          class="review-textarea"
+          id="reviewTextarea"
+          placeholder="오늘 있었던 일, 느꼈던 감정, 기억하고 싶은 순간을 자유롭게 적어보세요."
+        ></textarea>
+        <div class="review-actions">
+          <button class="review-cancel" type="button" onclick="closeReview()">닫기</button>
+          <button class="review-save" type="button" onclick="saveReview()">돌아보기 완료</button>
+        </div>
+      </div>
+
       <button class="main-btn secondary" id="sleepButton"
-        style="margin-top:8px" onclick="goToSleep()">취침</button>
+        style="margin-top:8px;display:none" onclick="goToSleep()">취침</button>
     </div>
 
     <div class="bottom-note" id="bottomNote">
@@ -327,6 +427,8 @@ data.actionCatalog ||= [];
 
 let currentDate = new Date();
 currentDate.setHours(12,0,0,0);
+
+let reviewEditorOpen = false;
 
 function saveData() {
   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
@@ -399,6 +501,7 @@ function render() {
     ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"][currentDate.getDay()];
 
   renderTimeline();
+  renderReviewDisplay();
   renderBottom();
 }
 
@@ -543,10 +646,27 @@ function renderSleepInfo(key) {
   area.append(card);
 }
 
+function renderReviewDisplay() {
+  const section=document.getElementById("reviewSection");
+  const display=document.getElementById("reviewDisplay");
+  const day=data.days[keyOf(currentDate)];
+
+  if (day && day.reviewCompleted && day.reviewText) {
+    section.style.display="block";
+    display.textContent=day.reviewText;
+  } else {
+    section.style.display="none";
+    display.textContent="";
+  }
+}
+
 function renderBottom() {
   const button=document.getElementById("mainButton");
   const controls=document.getElementById("activeControls");
   const note=document.getElementById("bottomNote");
+  const reviewButton=document.getElementById("reviewButton");
+  const reviewEditor=document.getElementById("reviewEditor");
+  const sleepButton=document.getElementById("sleepButton");
 
   const isToday=keyOf(currentDate)===todayKey();
   const today=data.days[todayKey()];
@@ -555,8 +675,12 @@ function renderBottom() {
   button.className="main-btn";
   button.disabled=!isToday;
   controls.style.display="none";
+  reviewEditor.style.display="none";
+  reviewEditorOpen=false;
+  sleepButton.style.display="none";
 
   if (!isToday) {
+    button.style.display="block";
     button.textContent="과거 날짜 기록";
     note.textContent="지난 날짜의 기록을 확인하고 있어요.";
     return;
@@ -565,7 +689,19 @@ function renderBottom() {
   if (active) {
     button.style.display="none";
     controls.style.display="block";
-    note.textContent="행동을 입력하고 기록 버튼을 눌러주세요.";
+
+    const completed=active.day.reviewCompleted===true;
+
+    reviewButton.textContent=completed
+      ? "하루 돌아보기 수정"
+      : "하루 돌아보기";
+
+    if (completed) {
+      sleepButton.style.display="block";
+      note.textContent="오늘 하루를 돌아봤어요. 이제 편안하게 마무리해 보세요.";
+    } else {
+      note.textContent="취침하기 전에 하루 돌아보기를 완료해 주세요.";
+    }
     return;
   }
 
@@ -638,6 +774,50 @@ function submitAction(event) {
   document.getElementById("actionInput").focus();
 }
 
+function openReview() {
+  const active=getActiveSession();
+  if (!active) return;
+
+  const editor=document.getElementById("reviewEditor");
+  const textarea=document.getElementById("reviewTextarea");
+
+  textarea.value=active.day.reviewText || "";
+  editor.style.display="block";
+  reviewEditorOpen=true;
+
+  document.getElementById("reviewButton").style.display="none";
+  textarea.focus();
+}
+
+function closeReview() {
+  document.getElementById("reviewEditor").style.display="none";
+  document.getElementById("reviewButton").style.display="block";
+  reviewEditorOpen=false;
+}
+
+function saveReview() {
+  const active=getActiveSession();
+  if (!active) return;
+
+  const textarea=document.getElementById("reviewTextarea");
+  const reviewText=textarea.value.trim();
+
+  if (!reviewText) {
+    alert("오늘 하루를 돌아보며 한 줄이라도 적어주세요.");
+    textarea.focus();
+    return;
+  }
+
+  active.day.reviewText=reviewText;
+  active.day.reviewCompleted=true;
+  active.day.reviewedAt=Date.now();
+
+  saveData();
+  render();
+
+  alert("오늘 하루 돌아보기를 저장했어요.");
+}
+
 function goToSleep() {
   const active=getActiveSession();
 
@@ -646,6 +826,13 @@ function goToSleep() {
     render();
     return;
   }
+
+  if (!active.day.reviewCompleted || !active.day.reviewText) {
+    alert("취침하기 전에 하루 돌아보기를 먼저 완료해 주세요.");
+    return;
+  }
+
+  if (!confirm("오늘 하루를 마무리하고 취침할까요?")) return;
 
   const day=active.day;
   const now=Date.now();
@@ -668,7 +855,7 @@ function resetToday() {
     return;
   }
 
-  if (!confirm("오늘의 기상·행동·취침 기록을 모두 초기화할까요?")) return;
+  if (!confirm("오늘의 기상·행동·하루 돌아보기·취침 기록을 모두 초기화할까요?")) return;
 
   delete data.days[key];
   saveData();
@@ -677,7 +864,7 @@ function resetToday() {
   currentDate.setHours(12,0,0,0);
 
   render();
-  alert("오늘의 행동 기록을 초기화했어요.");
+  alert("오늘의 기록을 초기화했어요.");
 }
 
 function goToday() {

@@ -7,7 +7,7 @@
 <title>BECOMING</title>
 <style>
 :root{--bg:#fff;--ink:#171717;--muted:#777;--line:#e8e8e8;--green:#16a34a;--orange:#d97706;--red:#dc2626;--soft:#f5f5f5}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}body{font-size:14px}button,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:650px;margin:auto;padding:17px 16px 100px}.top{height:32px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.logo{font-size:19px;font-weight:900;letter-spacing:1.6px}.icon-btn{border:0;background:transparent;padding:5px;font-size:20px;line-height:1}.date-score{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}.date-button{display:flex;align-items:center;gap:8px;min-width:0;border:0;background:none;padding:4px 0;font-weight:800;font-size:16px}.date-button .weekday{font-size:13px;font-weight:500;color:var(--muted)}.date-button.today-date{background:#171717;color:#fff;border-radius:7px;padding:7px 10px}.date-button.today-date .weekday,.date-button.today-date .down{color:#ddd}.date-button .down{font-size:11px;color:var(--muted)}.score{font-size:21px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.goal-list{touch-action:pan-y}.goal{padding:12px 0 13px;border-bottom:1px solid var(--line);background:#fff}.goal.dragging{opacity:.4}.goal.drop-target{border-top:2px solid #222}.goal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:25px}.goal-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.goal-name{cursor:pointer;font-weight:750;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.timer-toggle{width:24px;height:24px;flex:0 0 24px;border:0;background:transparent;padding:0;font-size:17px;display:grid;place-items:center}.timer-toggle.active{color:var(--green)}.record-text{font-size:13px;color:#555;white-space:nowrap}.edit-record{border:0;background:transparent;padding:2px;color:#888;font-size:14px;line-height:1}.progress{font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.progress.green{color:var(--green)}.progress.orange{color:var(--orange)}.progress.red{color:var(--red)}.bar{height:5px;background:#ededed;border-radius:8px;overflow:hidden;margin-top:8px}.bar-fill{height:100%;border-radius:8px}.bar-fill.green{background:var(--green)}.bar-fill.orange{background:var(--orange)}.bar-fill.red{background:var(--red)}.ox-line{display:flex;align-items:center;justify-content:space-between;width:100%;flex:1}.window-time{font-size:13px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}.window-time.green{color:var(--green)}.window-time.orange{color:var(--orange)}.window-time.red{color:var(--red)}.ox-check{appearance:none;width:21px;height:21px;border:1.5px solid #aaa;border-radius:5px;background:white;display:grid;place-items:center;margin:0}.ox-check:checked{background:var(--green);border-color:var(--green)}.ox-check:checked:after{content:"✓";font-size:15px;color:white;font-weight:800}.window-record{display:flex;align-items:center;gap:8px}.window-action{border:0;background:#f3f3f3;border-radius:7px;padding:5px 9px;font-size:12px}.empty{padding:42px 10px;text-align:center;color:#888;font-size:13px;line-height:1.8}.fab{position:fixed;right:max(18px,calc((100vw - 650px)/2 + 18px));bottom:22px;width:54px;height:54px;border:0;border-radius:50%;background:#171717;color:#fff;font-size:29px;box-shadow:0 3px 12px #0002}.overlay{position:fixed;inset:0;z-index:20;background:#0008;display:none;align-items:flex-end;justify-content:center}.overlay.open{display:flex}.sheet{width:min(100%,570px);max-height:92dvh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:19px 18px calc(20px + env(safe-area-inset-bottom));animation:rise .18s ease-out}.sheet.center{border-radius:18px;max-height:88dvh}@keyframes rise{from{transform:translateY(35px);opacity:.7}to{transform:none;opacity:1}}.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.sheet-title{font-size:17px;font-weight:800}.close{border:0;background:#f2f2f2;border-radius:8px;padding:7px 11px}.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.type-choice{border:1px solid var(--line);background:#fff;border-radius:10px;padding:18px 12px;text-align:left;font-weight:750;font-size:15px}.type-choice .type-icon{display:block;font-size:21px;margin-bottom:8px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:700;color:#555;margin-bottom:6px}.field input{width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 11px;background:#fff;min-width:0}.field-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.weekday{border:1px solid #ddd;border-radius:8px;background:white;color:#666;padding:9px 0;font-size:12px}.weekday.active{background:#171717;color:#fff;border-color:#171717}.hint{font-size:11px;color:#888;line-height:1.55;margin-top:8px}.actions{display:flex;gap:8px;margin-top:18px}.actions button{flex:1;border:0;border-radius:9px;padding:12px;font-weight:750}.save{background:#171717;color:white}.cancel{background:#f1f1f1;color:#333}.danger{background:#fff0f0;color:#c22}.settings-list{display:grid;gap:8px}.settings-item{border:1px solid var(--line);background:#fff;border-radius:10px;padding:13px;text-align:left;font-weight:650}.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.calendar-head button{border:0;background:#f2f2f2;border-radius:8px;padding:7px 11px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal-week{font-size:11px;color:#888;padding:7px 0}.cal-day{border:0;background:white;border-radius:8px;min-height:38px}.cal-day.today{border:1px solid #aaa}.cal-day.selected{background:#171717;color:white}.cal-day.muted{color:#bbb}.toast{position:fixed;z-index:40;left:50%;bottom:88px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 14px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.warning{font-size:12px;color:#c22;margin-top:8px;font-weight:650}.readonly{font-size:11px;color:#888;margin-top:5px}.hidden{display:none!important}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}body{font-size:14px}button,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:650px;margin:auto;padding:17px 16px 100px}body.other-date{background:#f1f1f1}body.other-date{background:#f1f1f1}.top{height:32px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.logo{font-size:19px;font-weight:900;letter-spacing:1.6px}.icon-btn{border:0;background:transparent;padding:5px;font-size:20px;line-height:1}.date-score{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}.date-button{display:flex;align-items:center;gap:8px;min-width:0;border:0;background:none;padding:4px 0;font-weight:800;font-size:16px}.date-button .weekday{font-size:13px;font-weight:500;color:var(--muted)}.date-button .down{font-size:11px;color:var(--muted)}.score{font-size:21px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.goal-list{touch-action:pan-y}.goal{padding:12px 0 13px;border-bottom:1px solid var(--line);background:#fff}.goal.dragging{opacity:.4}.goal.drop-target{border-top:2px solid #222}.goal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:25px}.goal-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.goal-main-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}.goal-main-row .goal-left{overflow:hidden}.record-value{border:0;background:transparent;padding:2px 0;color:#555;font-size:13px;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}.progress-row{display:flex;align-items:center;gap:9px;margin-top:8px}.progress-row .bar{flex:1;margin-top:0}.window-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}.window-info{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}.window-diff{font-size:12px;font-weight:600}.window-diff.green{color:var(--green)}.window-diff.orange{color:var(--orange)}.window-diff.red{color:var(--red)}.window-manage{border:0;background:transparent;padding:2px 0;text-align:left}.goal-main-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}.goal-main-row .goal-left{overflow:hidden}.record-value{border:0;background:transparent;padding:2px 0;color:#555;font-size:13px;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}.progress-row{display:flex;align-items:center;gap:9px;margin-top:8px}.progress-row .bar{flex:1;margin-top:0}.window-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}.window-info{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}.window-diff{font-size:12px;font-weight:600}.window-diff.green{color:var(--green)}.window-diff.orange{color:var(--orange)}.window-diff.red{color:var(--red)}.window-manage{border:0;background:transparent;padding:2px 0;text-align:left}.goal-name{cursor:pointer;font-weight:750;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.timer-toggle{width:24px;height:24px;flex:0 0 24px;border:0;background:transparent;padding:0;font-size:17px;display:grid;place-items:center}.timer-toggle.active{color:var(--green)}.record-text{font-size:13px;color:#555;white-space:nowrap}.edit-record{border:0;background:transparent;padding:2px;color:#888;font-size:14px;line-height:1}.progress{font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.progress.green{color:var(--green)}.progress.orange{color:var(--orange)}.progress.red{color:var(--red)}.bar{height:5px;background:#ededed;border-radius:8px;overflow:hidden;margin-top:8px}.bar-fill{height:100%;border-radius:8px}.bar-fill.green{background:var(--green)}.bar-fill.orange{background:var(--orange)}.bar-fill.red{background:var(--red)}.ox-line{display:flex;align-items:center;justify-content:space-between;width:100%;flex:1}.window-time{font-size:13px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}.window-time.green{color:var(--green)}.window-time.orange{color:var(--orange)}.window-time.red{color:var(--red)}.ox-check{appearance:none;width:21px;height:21px;border:1.5px solid #aaa;border-radius:5px;background:white;display:grid;place-items:center;margin:0}.ox-check:checked{background:var(--green);border-color:var(--green)}.ox-check:checked:after{content:"✓";font-size:15px;color:white;font-weight:800}.window-record{display:flex;align-items:center;gap:8px}.window-action{border:0;background:#f3f3f3;border-radius:7px;padding:5px 9px;font-size:12px}.empty{padding:42px 10px;text-align:center;color:#888;font-size:13px;line-height:1.8}.fab{position:fixed;right:max(18px,calc((100vw - 650px)/2 + 18px));bottom:22px;width:54px;height:54px;border:0;border-radius:50%;background:#171717;color:#fff;font-size:29px;box-shadow:0 3px 12px #0002}.overlay{position:fixed;inset:0;z-index:20;background:#0008;display:none;align-items:flex-end;justify-content:center}.overlay.open{display:flex}.sheet{width:min(100%,570px);max-height:92dvh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:19px 18px calc(20px + env(safe-area-inset-bottom));animation:rise .18s ease-out}.sheet.center{border-radius:18px;max-height:88dvh}@keyframes rise{from{transform:translateY(35px);opacity:.7}to{transform:none;opacity:1}}.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.sheet-title{font-size:17px;font-weight:800}.close{border:0;background:#f2f2f2;border-radius:8px;padding:7px 11px}.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.type-choice{border:1px solid var(--line);background:#fff;border-radius:10px;padding:18px 12px;text-align:left;font-weight:750;font-size:15px}.type-choice .type-icon{display:block;font-size:21px;margin-bottom:8px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:700;color:#555;margin-bottom:6px}.field input{width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 11px;background:#fff;min-width:0}.field-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.weekday{border:1px solid #ddd;border-radius:8px;background:white;color:#666;padding:9px 0;font-size:12px}.weekday.active{background:#171717;color:#fff;border-color:#171717}.hint{font-size:11px;color:#888;line-height:1.55;margin-top:8px}.actions{display:flex;gap:8px;margin-top:18px}.actions button{flex:1;border:0;border-radius:9px;padding:12px;font-weight:750}.save{background:#171717;color:white}.cancel{background:#f1f1f1;color:#333}.danger{background:#fff0f0;color:#c22}.settings-list{display:grid;gap:8px}.settings-item{border:1px solid var(--line);background:#fff;border-radius:10px;padding:13px;text-align:left;font-weight:650}.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.calendar-head button{border:0;background:#f2f2f2;border-radius:8px;padding:7px 11px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal-week{font-size:11px;color:#888;padding:7px 0}.cal-day{border:0;background:white;border-radius:8px;min-height:38px}.cal-day.today{border:1px solid #aaa}.cal-day.selected{background:#171717;color:white}.cal-day.muted{color:#bbb}.toast{position:fixed;z-index:40;left:50%;bottom:88px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 14px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.warning{font-size:12px;color:#c22;margin-top:8px;font-weight:650}.readonly{font-size:11px;color:#888;margin-top:5px}.hidden{display:none!important}
 @media(min-width:600px){.overlay{align-items:center;padding:16px}.sheet{border-radius:18px}.sheet.center{width:min(100%,430px)}}
 </style>
 </head>
@@ -74,39 +74,39 @@ function colorClass(type,ms,g){
 }
 function render(){
  const gs=goalsForDay(),info=scoreInfo(gs),complete=gs.length>0&&info.weight===100;
- $("dateText").textContent=keyOf(viewDate).replaceAll("-",".");$("weekday").textContent=DAYS[viewDate.getDay()]+"요일";$("dateButton").classList.toggle("today-date",today());
+ $("dateText").textContent=keyOf(viewDate).replaceAll("-",".");$("weekday").textContent=DAYS[viewDate.getDay()]+"요일";document.body.classList.toggle("other-date",!today());
 $("score").textContent=complete?`${info.score.toFixed(1).replace(/\.0$/,"" )} / 100`:"— / 100";
  $("score").title=complete?"가중치 100점 설정 완료":`가중치 합계 ${info.weight}/100 · ${info.weight>100?"설정 오류":"설정 미완성"}`;
- if(!gs.length){$("goalList").innerHTML='<div class="empty">이 요일에 적용되는 목표가 없어.<br>＋ 버튼으로 목표를 추가해봐.</div>';return}
+ if(!gs.length){$("goalList").innerHTML='<div class="empty">이 요일에 적용되는 목표가 없어요.<br>＋ 버튼으로 목표를 추가해 보세요.</div>';return}
  $("goalList").innerHTML=gs.map(g=>goalHTML(g)).join("");
 }
 function goalHTML(g){
- const r=rec(g),locked=!today(),name=esc(g.name);let line="",bar="";
+ const r=rec(g),locked=!today(),name=esc(g.name);let content="";
  if(g.type==="min"||g.type==="max"){
-  const ms=totalMs(g),c=colorClass(g.type,ms,g),target=targetDuration(g);
-  let pct=g.type==="min"?Math.min(100,ms/Math.max(1,target)*100):ms/Math.max(1,(Number(g.maxMinutes)+Number(g.graceMinutes))*60000)*100;
-  let pctText=g.type==="min"?Math.min(100,Math.floor(ms/Math.max(1,target)*100)):Math.floor(ms/Math.max(1,(Number(g.maxMinutes)||1)*60000)*100);
-  const running=(r.sessions||[]).some(s=>s.end==null);
-  line=`<div class="goal-left"><span class="goal-name" data-act="edit-goal" data-id="${esc(g.id)}">${name}</span><button class="timer-toggle ${running?"active":""}" data-act="timer" data-id="${esc(g.id)}" ${locked?"disabled":""} aria-label="${running?"일시정지":"시작"}">${running?"Ⅱ":"▶"}</button><span class="record-text">${duration(ms)} / ${g.type==="min"?fmtTarget(g):`${g.maxMinutes}분`}</span><button class="edit-record" data-act="edit-time" data-id="${esc(g.id)}" ${locked?"disabled":""}>✎</button></div><span class="progress ${c}">${pctText}%</span>`;
-  bar=`<div class="bar"><div class="bar-fill ${c}" style="width:${Math.max(0,Math.min(100,pct))}%"></div></div>`;
+  const ms=totalMs(g),c=colorClass(g.type,ms,g);
+  const pct=g.type==="min"?Math.min(100,ms/Math.max(1,targetDuration(g))*100):ms/Math.max(1,(Number(g.maxMinutes)+Number(g.graceMinutes))*60000)*100;
+  const pctText=g.type==="min"?Math.min(100,Math.floor(ms/Math.max(1,targetDuration(g))*100)):Math.floor(ms/Math.max(1,(Number(g.maxMinutes)||1)*60000)*100);
+  const running=(r.sessions||[]).some(x=>x.end==null);
+  const recordLabel=`${duration(ms)} / ${g.type==="min"?fmtTarget(g):`${g.maxMinutes}분`}`;
+  content=`<div class="goal-main-row"><div class="goal-left"><span class="goal-name" data-act="edit-goal" data-id="${esc(g.id)}">${name}</span><button class="record-value" data-act="manage-time" data-id="${esc(g.id)}" ${locked?"disabled":""}>${recordLabel}</button></div><button class="timer-toggle ${running?"active":""}" data-act="timer" data-id="${esc(g.id)}" ${locked?"disabled":""} aria-label="${running?"일시정지":"시작"}">${running?"Ⅱ":"▶"}</button></div><div class="progress-row"><span class="progress ${c}">${pctText}%</span><div class="bar"><div class="bar-fill ${c}" style="width:${Math.max(0,Math.min(100,pct))}%"></div></div></div>`;
  }else if(g.type==="window"){
   const t=r.timestamp?new Date(Number(r.timestamp)):null;
   const actual=t?`${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}:${String(t.getSeconds()).padStart(2,"0")}`:"";
-  let windowColor="red";
+  const targetSec=(Number(g.hour)||0)*3600+(Number(g.minute)||0)*60+(Number(g.second)||0);
+  let diffText="",windowColor="red";
   if(t){
    const actualSec=t.getHours()*3600+t.getMinutes()*60+t.getSeconds();
-   const targetSec=(Number(g.hour)||0)*3600+(Number(g.minute)||0)*60+(Number(g.second)||0);
+   const delta=actualSec-targetSec,abs=Math.abs(delta),hh=Math.floor(abs/3600),mm=Math.floor(abs%3600/60),ss=abs%60;
    const graceSec=(Number(g.graceHours)||0)*3600+(Number(g.graceMins)||0)*60+(Number(g.graceSecs)||0);
-   const late=Math.max(0,actualSec-targetSec);
-   windowColor=late===0?"green":(graceSec>0&&late<graceSec?"orange":"red");
+   windowColor=delta<0?"green":delta===0?"orange":(graceSec>0&&delta<=graceSec?"orange":"red");
+   diffText=`목표 시간보다 ${hh}시간 ${mm}분 ${ss}초 ${delta<0?"빨라요":delta>0?"늦어요":"차이 없어요"}`;
   }
-  const timePart=t?`<span class="window-time ${windowColor}">${actual}</span><button class="edit-record" data-act="edit-window" data-id="${esc(g.id)}" ${locked?"disabled":""} aria-label="기록 수정">✎</button>`:`<button class="window-action" data-act="record-window" data-id="${esc(g.id)}" ${locked?"disabled":""}>기록</button>`;
-  line=`<div class="goal-left"><span class="goal-name" data-act="edit-goal" data-id="${esc(g.id)}">${name}</span>${timePart}</div>`;
-  bar="";
+  const timePart=t?`<button class="window-manage record-value window-time ${windowColor}" data-act="manage-window" data-id="${esc(g.id)}" ${locked?"disabled":""}>${actual}</button><span class="window-diff ${windowColor}">${diffText}</span>`:"";
+  content=`<div class="window-row"><div class="window-info"><span class="goal-name" data-act="edit-goal" data-id="${esc(g.id)}">${name}</span>${timePart}</div>${t?"":`<button class="window-action" data-act="record-window" data-id="${esc(g.id)}" ${locked?"disabled":""}>기록</button>`}</div>`;
  }else{
-  line=`<div class="ox-line"><span class="goal-name" data-act="edit-goal" data-id="${esc(g.id)}">${name}</span><input class="ox-check" type="checkbox" data-act="ox" data-id="${esc(g.id)}" ${r.ox===true?"checked":""} ${locked?"disabled":""} aria-label="완료"></div>`;
+  content=`<div class="ox-line"><span class="goal-name" data-act="edit-goal" data-id="${esc(g.id)}">${name}</span><input class="ox-check" type="checkbox" data-act="ox" data-id="${esc(g.id)}" ${r.ox===true?"checked":""} ${locked?"disabled":""} aria-label="완료"></div>`;
  }
- return `<article class="goal" draggable="${today()}" data-goal="${esc(g.id)}"><div class="goal-top">${line}</div>${bar}${locked?'<div class="readonly">기록은 오늘 날짜에서만 수정할 수 있어.</div>':""}</article>`;
+ return `<article class="goal" draggable="${today()}" data-goal="${esc(g.id)}">${content}${locked?'<div class="readonly">오늘이 아닌 날짜의 기록은 조회만 가능해요.</div>':""}</article>`;
 }
 function openSheet(title,body,center=false){$("sheetTitle").textContent=title;$("sheetBody").innerHTML=body;$("sheet").classList.toggle("center",center);$("overlay").classList.add("open")}
 function closeSheet(){$("overlay").classList.remove("open");formType=null;editingId=null;editingRecordId=null}
@@ -120,25 +120,25 @@ function goalEditor(g){
  if(g.type==="min")extra=`<div class="field"><label>최소 목표 시간</label>${timeInputs("target",[g.hours??1,g.minutes??0,g.seconds||0])}</div>`;
  if(g.type==="max")extra=`<div class="field"><label>최대 허용 시간 (분)</label><input id="maxMinutes" type="number" min="0" value="${g.maxMinutes??60}"></div><div class="field"><label>유예 시간 (분)</label><input id="graceMinutes" type="number" min="0" value="${g.graceMinutes??0}"></div>`;
  if(g.type==="window")extra=`<div class="field"><label>목표 시각</label>${timeInputs("clock",[g.hour||0,g.minute||0,g.second||0],["시","분","초"],[23,59,59])}</div><div class="field"><label>유예 시간</label>${timeInputs("grace",[g.graceHours||0,g.graceMins||0,g.graceSecs||0])}`;
- const body=`<div class="field"><label>목표 이름</label><input id="goalName" maxlength="50" value="${esc(g.name||"")}" placeholder="예: 공부"></div>${extra}<div class="field"><label>가중치 (점)</label><input id="weight" type="number" inputmode="numeric" min="0" max="100" value="${g.weight??10}"></div><div class="field"><label>적용 요일</label><div class="weekdays">${DAYS.map((d,i)=>`<button class="weekday ${selectedDays.includes(i)?"active":""}" data-act="day" data-day="${i}">${d}</button>`).join("")}</div></div><div class="hint">요일별 가중치 합계는 100점을 넘을 수 없어. 100점보다 적으면 해당 요일의 점수 설정은 미완성이야.</div><div id="formWarning"></div><div class="actions"><button class="cancel" data-act="close">취소</button><button class="save" data-act="save-goal">저장</button></div>${editingId?'<div class="actions"><button class="danger" data-act="delete-goal">목표 삭제</button></div>':""}`;
+ const body=`<div class="field"><label>목표 이름</label><input id="goalName" maxlength="50" value="${esc(g.name||"")}" placeholder="예: 공부"></div>${extra}<div class="field"><label>가중치 (점)</label><input id="weight" type="number" inputmode="numeric" min="0" max="100" value="${g.weight??10}"></div><div class="field"><label>적용 요일</label><div class="weekdays">${DAYS.map((d,i)=>`<button class="weekday ${selectedDays.includes(i)?"active":""}" data-act="day" data-day="${i}">${d}</button>`).join("")}</div></div><div class="hint">요일별 가중치 합계는 100점을 넘을 수 없어요. 100점보다 적으면 해당 요일의 점수 설정은 미완성이에요.</div><div id="formWarning"></div><div class="actions"><button class="cancel" data-act="close">취소</button><button class="save" data-act="save-goal">저장</button></div>${editingId?'<div class="actions"><button class="danger" data-act="delete-goal">목표 삭제</button></div>':""}`;
  openSheet(editingId?"목표 수정":"목표 설정",body);
 }
 function getNum(id){return Number($(id)?.value||0)}
 function saveGoal(){
  const name=$("goalName").value.trim(),weight=getNum("weight");
- if(!name||!Number.isInteger(weight)||weight<0||weight>100||!selectedDays.length){toast("이름, 가중치, 적용 요일을 확인해줘.");return}
+ if(!name||!Number.isInteger(weight)||weight<0||weight>100||!selectedDays.length){toast("이름, 가중치, 적용 요일을 확인해 주세요.");return}
  const g=editingId?data.targetGoals.find(x=>String(x.id)===String(editingId)):null;
  let fields={name,weight,days:[...selectedDays]};
- if(formType==="min"){fields.hours=getNum("target0");fields.minutes=getNum("target1");fields.seconds=getNum("target2");if(fields.minutes>59||fields.seconds>59||targetTotal(fields)===0){toast("목표 시간을 확인해줘.");return}}
- if(formType==="max"){fields.maxMinutes=getNum("maxMinutes");fields.graceMinutes=getNum("graceMinutes");if(fields.maxMinutes<=0||fields.graceMinutes<0){toast("시간을 확인해줘.");return}}
- if(formType==="window"){fields.hour=getNum("clock0");fields.minute=getNum("clock1");fields.second=getNum("clock2");fields.graceHours=getNum("grace0");fields.graceMins=getNum("grace1");fields.graceSecs=getNum("grace2");if(fields.hour>23||fields.minute>59||fields.second>59||fields.graceMins>59||fields.graceSecs>59){toast("시각 또는 유예 시간을 확인해줘.");return}}
- for(const day of selectedDays){const used=data.targetGoals.filter(x=>String(x.id)!==String(editingId)&&x.days.includes(day)).reduce((n,x)=>n+(Number(x.weight)||0),0);if(used+weight>100){toast(`${DAYS[day]}요일 가중치 합계가 100점을 넘어.`);return}}
+ if(formType==="min"){fields.hours=getNum("target0");fields.minutes=getNum("target1");fields.seconds=getNum("target2");if(fields.minutes>59||fields.seconds>59||targetTotal(fields)===0){toast("목표 시간을 확인해 주세요.");return}}
+ if(formType==="max"){fields.maxMinutes=getNum("maxMinutes");fields.graceMinutes=getNum("graceMinutes");if(fields.maxMinutes<=0||fields.graceMinutes<0){toast("시간을 확인해 주세요.");return}}
+ if(formType==="window"){fields.hour=getNum("clock0");fields.minute=getNum("clock1");fields.second=getNum("clock2");fields.graceHours=getNum("grace0");fields.graceMins=getNum("grace1");fields.graceSecs=getNum("grace2");if(fields.hour>23||fields.minute>59||fields.second>59||fields.graceMins>59||fields.graceSecs>59){toast("시각 또는 유예 시간을 확인해 주세요.");return}}
+ for(const day of selectedDays){const used=data.targetGoals.filter(x=>String(x.id)!==String(editingId)&&x.days.includes(day)).reduce((n,x)=>n+(Number(x.weight)||0),0);if(used+weight>100){toast(`${DAYS[day]}요일 가중치 합계가 100점을 넘어요.`);return}}
  if(g)Object.assign(g,fields);else data.targetGoals.push({id:"g_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),type:formType,order:Math.max(-1,...data.targetGoals.map(x=>Number(x.order)||0))+1,...fields});
- save();closeSheet();render();toast("목표를 저장했어.");
+ save();closeSheet();render();toast("목표를 저장했어요.");
 }
 function targetTotal(g){return ((Number(g.hours)||0)*3600+(Number(g.minutes)||0)*60+(Number(g.seconds)||0))}
 function timer(id){
- if(!today()){toast("오늘 날짜에서만 기록할 수 있어.");return}
+ if(!today()){toast("오늘 날짜에서만 기록할 수 있어요.");return}
  const g=data.targetGoals.find(x=>String(x.id)===String(id));if(!g)return;
  const current=rec(g),running=(current.sessions||[]).find(s=>s.end==null);
  if(running){running.end=Date.now()}
@@ -150,16 +150,32 @@ function timer(id){
  }
  save();render();
 }
+function manageTime(id){
+ const g=data.targetGoals.find(x=>String(x.id)===String(id));if(!g)return;
+ editingRecordId=id;
+ openSheet("기록 관리",`<div class="settings-list"><button class="settings-item" data-act="edit-time-from-menu">기록 수정</button><button class="settings-item" data-act="delete-time-record">기록 삭제</button></div>`);
+}
+function deleteTimeRecord(){
+ const g=data.targetGoals.find(x=>String(x.id)===String(editingRecordId));if(!g)return;
+ const r=rec(g);if((r.sessions||[]).some(x=>x.end==null)){toast("타이머를 먼저 일시정지해 주세요.");return}
+ if(!confirm("오늘 누적 기록을 삭제할까요?"))return;
+ r.sessions=[];save();closeSheet();render();toast("기록을 삭제했어요.");
+}
+function manageWindow(id){
+ const g=data.targetGoals.find(x=>String(x.id)===String(id));if(!g)return;
+ editingRecordId=id;
+ openSheet("기록 관리",`<div class="settings-list"><button class="settings-item" data-act="edit-window-from-menu">기록 수정</button><button class="settings-item" data-act="clear-window">기록 삭제</button></div>`);
+}
 function editTime(id){
  const g=data.targetGoals.find(x=>String(x.id)===String(id));if(!g||!today())return;
  const ms=totalMs(g),sec=Math.floor(ms/1000),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;editingRecordId=id;formType="time-record";
- openSheet("기록 수정",`${timeInputs("record",[h,m,s])}<div class="hint">입력한 시간으로 오늘 누적 기록 전체를 바꿔. 실행 중인 타이머는 종료돼.</div><div class="actions"><button class="cancel" data-act="close">취소</button><button class="save" data-act="save-record">저장</button></div>`);
+ openSheet("기록 수정",`${timeInputs("record",[h,m,s])}<div class="hint">입력한 시간으로 오늘 누적 기록 전체를 변경해요. 실행 중인 타이머는 종료돼요.</div><div class="actions"><button class="cancel" data-act="close">취소</button><button class="save" data-act="save-record">저장</button></div>`);
 }
 function saveTimeRecord(){
  const h=getNum("record0"),m=getNum("record1"),s=getNum("record2");
- if(![h,m,s].every(Number.isInteger)||h<0||m<0||m>59||s<0||s>59){toast("시간을 올바르게 입력해줘.");return}
+ if(![h,m,s].every(Number.isInteger)||h<0||m<0||m>59||s<0||s>59){toast("시간을 올바르게 입력해 주세요.");return}
  const g=data.targetGoals.find(x=>String(x.id)===String(editingRecordId));if(!g)return;
- const r=rec(g);const ms=(h*3600+m*60+s)*1000;r.sessions=ms?[{start:Date.now()-ms,end:Date.now()}]:[];save();closeSheet();render();toast("기록을 수정했어.");
+ const r=rec(g);const ms=(h*3600+m*60+s)*1000;r.sessions=ms?[{start:Date.now()-ms,end:Date.now()}]:[];save();closeSheet();render();toast("기록을 수정했어요.");
 }
 function recordWindow(id){if(!today())return;const g=data.targetGoals.find(x=>String(x.id)===String(id));if(!g)return;rec(g).timestamp=Date.now();save();render()}
 function editWindow(id){
@@ -169,10 +185,10 @@ function editWindow(id){
  openSheet("시간대 기록 수정",`<div class="field"><label>기록 시각</label>${timeInputs("window",[old.getHours(),old.getMinutes(),old.getSeconds()],["시","분","초"],[23,59,59])}</div><div class="actions"><button class="cancel" data-act="close">취소</button><button class="danger" data-act="clear-window">기록 삭제</button><button class="save" data-act="save-window">저장</button></div>`);
 }
 function saveWindow(){
- const h=getNum("window0"),m=getNum("window1"),s=getNum("window2");if(h>23||m>59||s>59){toast("시각을 확인해줘.");return}
+ const h=getNum("window0"),m=getNum("window1"),s=getNum("window2");if(h>23||m>59||s>59){toast("시각을 확인해 주세요.");return}
  const d=new Date();d.setHours(h,m,s,0);const g=data.targetGoals.find(x=>String(x.id)===String(editingRecordId));if(!g)return;rec(g).timestamp=d.getTime();save();closeSheet();render();
 }
-function deleteGoal(){const g=data.targetGoals.find(x=>String(x.id)===String(editingId));if(!g)return;if(!confirm(`'${g.name}' 목표를 삭제할까? 기존 날짜별 기록도 함께 삭제돼.`))return;data.targetGoals=data.targetGoals.filter(x=>String(x.id)!==String(editingId));save();closeSheet();render();toast("목표를 삭제했어.")}
+function deleteGoal(){const g=data.targetGoals.find(x=>String(x.id)===String(editingId));if(!g)return;if(!confirm(`'${g.name}' 목표를 삭제할까요? 기존 날짜별 기록도 함께 삭제돼요.`))return;data.targetGoals=data.targetGoals.filter(x=>String(x.id)!==String(editingId));save();closeSheet();render();toast("목표를 삭제했어요.")}
 function openCalendar(){calendarMonth=new Date(viewDate.getFullYear(),viewDate.getMonth(),1);renderCalendar();openSheet("날짜 선택",$("calendarHTML").innerHTML,true)}
 function renderCalendar(){
  const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),prevLast=new Date(y,m,0).getDate();
@@ -183,10 +199,10 @@ function renderCalendar(){
  const html=`<div class="calendar-head"><button data-act="cal-prev">‹</button><strong>${y}년 ${m+1}월</strong><button data-act="cal-next">›</button></div><div class="calendar-grid">${["일","월","화","수","목","금","토"].map(x=>`<div class="cal-week">${x}</div>`).join("")}${cells}</div><div class="actions"><button class="cancel" data-act="close">닫기</button><button class="save" data-act="go-today">오늘</button></div>`;
  $("calendarHTML").innerHTML=html;
 }
-function settings(){openSheet("설정",`<div class="settings-list"><button class="settings-item" data-act="backup">데이터 백업</button><button class="settings-item" data-act="restore">데이터 복원</button></div><div class="hint">백업 파일에는 목표 설정과 날짜별 기록이 포함돼.</div>`)}
-function backup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="becoming-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("백업 파일을 저장했어.")}
+function settings(){openSheet("설정",`<div class="settings-list"><button class="settings-item" data-act="backup">데이터 백업</button><button class="settings-item" data-act="restore">데이터 복원</button></div><div class="hint">백업 파일에는 목표 설정과 날짜별 기록이 포함돼요.</div>`)}
+function backup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="becoming-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("백업 파일을 저장했어요.")}
 function restoreFile(){ $("restoreFile").click() }
-$("restoreFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x!=="object"||!Array.isArray(x.targetGoals)||!x.goalRecords)throw Error();if(!confirm("현재 데이터를 백업 파일의 데이터로 교체할까?"))return;data={...x};save();render();closeSheet();toast("복원이 완료됐어.")}catch(err){toast("올바른 BECOMING 백업 파일이 아니야.")}finally{e.target.value=""}});
+$("restoreFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x!=="object"||!Array.isArray(x.targetGoals)||!x.goalRecords)throw Error();if(!confirm("현재 데이터를 백업 파일의 데이터로 교체할까요?"))return;data={...x};save();render();closeSheet();toast("복원이 완료됐어요.")}catch(err){toast("올바른 BECOMING 백업 파일이 아니에요.")}finally{e.target.value=""}});
 function moveDate(delta){viewDate.setDate(viewDate.getDate()+delta);render()}
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id;
@@ -199,10 +215,15 @@ document.addEventListener("click",e=>{
  else if(a==="edit-goal"){const g=data.targetGoals.find(x=>String(x.id)===String(id));if(g)goalEditor(g)}
  else if(a==="record-window")recordWindow(id);
  else if(a==="edit-time")editTime(id);
+ else if(a==="manage-time")manageTime(id);
+ else if(a==="manage-window")manageWindow(id);
+ else if(a==="edit-time-from-menu")editTime(editingRecordId);
+ else if(a==="delete-time-record")deleteTimeRecord();
+ else if(a==="edit-window-from-menu")editWindow(editingRecordId);
  else if(a==="edit-window")editWindow(id);
  else if(a==="save-record")saveTimeRecord();
  else if(a==="save-window")saveWindow();
- else if(a==="clear-window"){const g=data.targetGoals.find(x=>String(x.id)===String(editingRecordId));if(g){delete rec(g).timestamp;save();closeSheet();render();toast("기록을 삭제했어.")}}
+ else if(a==="clear-window"){const g=data.targetGoals.find(x=>String(x.id)===String(editingRecordId));if(g){delete rec(g).timestamp;save();closeSheet();render();toast("기록을 삭제했어요.")}}
  else if(a==="ox"){if(!today())return;const g=data.targetGoals.find(x=>String(x.id)===String(id));if(g){rec(g).ox=b.checked;save();render()}}
  else if(a==="pick-date"){viewDate=fromKey(b.dataset.date);closeSheet();render()}
  else if(a==="cal-prev"||a==="cal-next"){calendarMonth.setMonth(calendarMonth.getMonth()+(a==="cal-prev"?-1:1));renderCalendar();$("sheetBody").innerHTML=$("calendarHTML").innerHTML}

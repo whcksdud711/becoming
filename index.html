@@ -71,14 +71,14 @@ function dayNames(ds){return (ds||[]).map(i=>"일월화수목금토"[i]).join(" 
 function changeDate(n){current.setDate(current.getDate()+n);render()}
 $("prev").onclick=()=>changeDate(-1);$("next").onclick=()=>changeDate(1);
 let tx=0;document.addEventListener("touchstart",e=>{if(e.target.closest(".panel,button,input"))return;tx=e.changedTouches[0].clientX},{passive:true});document.addEventListener("touchend",e=>{if(!tx)return;let dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>65)changeDate(dx<0?1:-1);tx=0},{passive:true});
-window.timer=id=>{if(!isToday())return;let g=data.targetGoals.find(x=>x.id===id),r=rec(g),active=(r.sessions||[]).find(s=>s.end==null);if(active)active.end=Date.now();else{r.sessions ||= [];r.sessions.push({start:Date.now(),end:null})}save();render()};
-window.resetTimer=id=>{if(!isToday()||!confirm("이 목표의 시간 기록을 초기화할까?"))return;let g=data.targetGoals.find(x=>x.id===id);rec(g).sessions=[];save();render()};
-window.setOX=(id,v)=>{if(!isToday())return;let g=data.targetGoals.find(x=>x.id===id);rec(g).ox=v;save();render()};
-window.recordWindow=id=>{if(!isToday())return;let g=data.targetGoals.find(x=>x.id===id);rec(g).timestamp=Date.now();save();render()};
-window.clearWindow=id=>{if(!isToday())return;let g=data.targetGoals.find(x=>x.id===id);delete rec(g).timestamp;save();render()};
-window.editTimeRecord=id=>{if(!isToday())return;let g=data.targetGoals.find(x=>x.id===id),ms=duration(g),sec=Math.floor(ms/1000);openForm("timeRecord",{id,h:Math.floor(sec/3600),m:Math.floor(sec%3600/60),s:sec%60})};
-window.editWindowRecord=id=>{if(!isToday())return;let g=data.targetGoals.find(x=>x.id===id),v=rec(g).timestamp?new Date(rec(g).timestamp):new Date();openForm("windowRecord",{id,h:v.getHours(),m:v.getMinutes(),s:v.getSeconds()})};
-window.editGoal=id=>{let g=data.targetGoals.find(x=>x.id===id);if(g)openGoalForm(g)};
+window.timer=id=>{if(!isToday())return;let g=data.targetGoals.find(x=>String(x.id)===String(id)),r=rec(g),active=(r.sessions||[]).find(s=>s.end==null);if(active)active.end=Date.now();else{r.sessions ||= [];r.sessions.push({start:Date.now(),end:null})}save();render()};
+window.resetTimer=id=>{if(!isToday()||!confirm("이 목표의 시간 기록을 초기화할까?"))return;let g=data.targetGoals.find(x=>String(x.id)===String(id));rec(g).sessions=[];save();render()};
+window.setOX=(id,v)=>{if(!isToday())return;let g=data.targetGoals.find(x=>String(x.id)===String(id));rec(g).ox=v;save();render()};
+window.recordWindow=id=>{if(!isToday())return;let g=data.targetGoals.find(x=>String(x.id)===String(id));rec(g).timestamp=Date.now();save();render()};
+window.clearWindow=id=>{if(!isToday())return;let g=data.targetGoals.find(x=>String(x.id)===String(id));delete rec(g).timestamp;save();render()};
+window.editTimeRecord=id=>{if(!isToday())return;let g=data.targetGoals.find(x=>String(x.id)===String(id)),ms=duration(g),sec=Math.floor(ms/1000);openForm("timeRecord",{id,h:Math.floor(sec/3600),m:Math.floor(sec%3600/60),s:sec%60})};
+window.editWindowRecord=id=>{if(!isToday())return;let g=data.targetGoals.find(x=>String(x.id)===String(id)),v=rec(g).timestamp?new Date(rec(g).timestamp):new Date();openForm("windowRecord",{id,h:v.getHours(),m:v.getMinutes(),s:v.getSeconds()})};
+window.editGoal=id=>{let g=data.targetGoals.find(x=>String(x.id)===String(id));if(g)openGoalForm(g)};
 $("add").onclick=()=>{formReturn=null;$("panelTitle").textContent="목표 종류 선택";$("panelBody").innerHTML=`<div class="choices">${[["min","최소 시간","최소한 채울 시간"],["max","최대 시간","넘기지 않을 시간"],["window","시간대","정해진 시각 이전"],["ox","OX","성공 또는 실패"]].map(([t,n,d])=>`<button class="choice" onclick="newGoal('${t}')">${n}<small>${d}</small></button>`).join("")}</div>`;$("overlay").classList.add("show")};
 window.newGoal=t=>{formType=t;openGoalForm({type:t,name:"",weight:10,target:t==="window"?480:60,grace:30,days:[0,1,2,3,4,5,6]})};
 function openGoalForm(g){editingId=g.id||null;formType=g.type;$("panelTitle").textContent=editingId?"목표 설정 수정":"새 목표";let extra=g.type==="min"||g.type==="max"?`<div class="field"><label>${g.type==="min"?"최소 목표 시간(분)":"최대 허용 시간(분)"}</label><input id="fTarget" type="number" min="1" value="${g.target||60}"></div>`+(g.type==="max"?`<div class="field"><label>유예 시간(분)</label><input id="fGrace" type="number" min="0" value="${g.grace??30}"></div>`:"") :g.type==="window"?`<div class="field"><label>목표 시각</label><input id="fTargetTime" type="time" step="1" value="${hm(g.target||480)}:00"></div><div class="field"><label>유예 시간(분)</label><input id="fGrace" type="number" min="0" value="${g.grace??0}"></div>`:"";
